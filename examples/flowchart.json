@@ -1,0 +1,176 @@
+{
+  "background": "#ffffff",
+  "elements": [
+    {
+      "type": "ellipse",
+      "x": 260,
+      "y": 40,
+      "width": 180,
+      "height": 64,
+      "stroke": "#1a5276",
+      "fill": "#d6eaf8",
+      "strokeWidth": 2,
+      "label": "Start"
+    },
+    {
+      "type": "arrow",
+      "points": [
+        [
+          350,
+          104
+        ],
+        [
+          350,
+          160
+        ]
+      ],
+      "endArrowhead": "triangle"
+    },
+    {
+      "type": "rect",
+      "x": 250,
+      "y": 160,
+      "width": 200,
+      "height": 70,
+      "rx": 10,
+      "stroke": "#1e8449",
+      "fill": "#d5f5e3",
+      "strokeWidth": 2,
+      "label": "Read input x"
+    },
+    {
+      "type": "arrow",
+      "points": [
+        [
+          350,
+          230
+        ],
+        [
+          350,
+          290
+        ]
+      ],
+      "endArrowhead": "triangle"
+    },
+    {
+      "type": "diamond",
+      "x": 240,
+      "y": 290,
+      "width": 220,
+      "height": 110,
+      "stroke": "#9a7d0a",
+      "fill": "#fcf3cf",
+      "strokeWidth": 2,
+      "label": "x > 0 ?",
+      "labelLatex": true
+    },
+    {
+      "type": "arrow",
+      "points": [
+        [
+          460,
+          345
+        ],
+        [
+          580,
+          345
+        ]
+      ],
+      "endArrowhead": "triangle",
+      "label": "yes",
+      "labelSize": 14,
+      "labelColor": "#1e8449"
+    },
+    {
+      "type": "rect",
+      "x": 580,
+      "y": 310,
+      "width": 190,
+      "height": 70,
+      "rx": 10,
+      "stroke": "#1e8449",
+      "fill": "#d5f5e3",
+      "strokeWidth": 2,
+      "label": "y = \\sqrt{x}",
+      "labelLatex": true
+    },
+    {
+      "type": "arrow",
+      "points": [
+        [
+          240,
+          345
+        ],
+        [
+          190,
+          345
+        ]
+      ],
+      "endArrowhead": "triangle",
+      "label": "no",
+      "labelSize": 14,
+      "labelColor": "#c0392b"
+    },
+    {
+      "type": "rect",
+      "x": 20,
+      "y": 310,
+      "width": 170,
+      "height": 70,
+      "rx": 10,
+      "stroke": "#c0392b",
+      "fill": "#fadbd8",
+      "strokeWidth": 2,
+      "label": "y = 0"
+    },
+    {
+      "type": "arrow",
+      "points": [
+        [
+          105,
+          380
+        ],
+        [
+          105,
+          480
+        ],
+        [
+          330,
+          500
+        ]
+      ],
+      "curved": true,
+      "endArrowhead": "triangle"
+    },
+    {
+      "type": "arrow",
+      "points": [
+        [
+          675,
+          380
+        ],
+        [
+          675,
+          480
+        ],
+        [
+          470,
+          500
+        ]
+      ],
+      "curved": true,
+      "endArrowhead": "triangle"
+    },
+    {
+      "type": "ellipse",
+      "x": 310,
+      "y": 470,
+      "width": 180,
+      "height": 64,
+      "stroke": "#1a5276",
+      "fill": "#d6eaf8",
+      "strokeWidth": 2,
+      "label": "Return y"
+    }
+  ]
+}

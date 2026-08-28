@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LLM Supported Canvas</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✏️</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    // Must be defined before MathJax loads.
+    window.MathJax = {
+      startup: { typeset: false },
+      svg: { fontCache: 'none' },   // standalone SVGs: clean cloning + export
+      options: { enableMenu: false },
+    };
+    // Prefer a local vendored copy (run tools/vendor-mathjax.mjs to create it,
+    // for fully offline use); fall back to the CDN.
+    (function () {
+      var s = document.createElement('script');
+      s.src = 'vendor/mathjax/tex-svg.js';
+      s.onerror = function () {
+        var c = document.createElement('script');
+        c.src = 'https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js';
+        document.head.appendChild(c);
+      };
+      document.head.appendChild(s);
+    })();
+  </script>
+</head>
+<body>
+<div id="app">
+
+  <!-- ===== top bar ===== -->
+  <div id="topbar">
+    <div class="logo">LLM<span>Canvas</span></div>
+
+    <button class="tool-btn" data-tool="select"  title="Select / move (V)">➤</button>
+    <button class="tool-btn" data-tool="hand"    title="Pan (H, or hold Space)">✋</button>
+    <span class="tb-sep"></span>
+    <button class="tool-btn" data-tool="rect"    title="Rectangle (R)">▭</button>
+    <button class="tool-btn" data-tool="ellipse" title="Ellipse (O)">◯</button>
+    <button class="tool-btn" data-tool="diamond" title="Diamond (D)">◇</button>
+    <button class="tool-btn" data-tool="line"    title="Line (L)">╱</button>
+    <button class="tool-btn" data-tool="arrow"   title="Arrow (A)">→</button>
+    <button class="tool-btn" data-tool="freedraw" title="Freehand draw (P)">✎</button>
+    <button class="tool-btn" data-tool="text"    title="Text (T)">T</button>
+    <button class="tool-btn" data-tool="latex"   title="LaTeX / math (X)">∑</button>
+    <button class="tool-btn" id="btn-image"      title="Insert image (or drag &amp; drop / paste)">🖼</button>
+    <button class="tool-btn" data-tool="eraser"  title="Eraser (E)">⌫</button>
+    <span class="tb-sep"></span>
+
+    <button id="btn-undo" title="Undo (Ctrl+Z)">↩</button>
+    <button id="btn-redo" title="Redo (Ctrl+Shift+Z)">↪</button>
+    <span class="tb-sep"></span>
+
+    <button id="btn-zoom-out" title="Zoom out (Ctrl+-)">−</button>
+    <span id="zoom-label" title="Click to reset zoom to 100%">100%</span>
+    <button id="btn-zoom-in" title="Zoom in (Ctrl+=)">＋</button>
+    <button id="btn-zoom-fit" title="Zoom to fit (Ctrl+1)">⛶</button>
+    <span class="tb-sep"></span>
+
+    <label class="tb-check" title="Show dot grid">
+      <input type="checkbox" id="chk-grid" checked> grid
+    </label>
+    <label class="tb-check" title="Canvas background color">
+      bg <input type="color" id="inp-bg" value="#ffffff">
+    </label>
+    <span class="tb-sep"></span>
+
+    <button id="btn-export-png" title="Export the drawing as a PNG image">PNG</button>
+    <button id="btn-export-svg" title="Export the drawing as an SVG file">SVG</button>
+    <button id="btn-clear" class="subtle" title="Clear the canvas">Clear</button>
+  </div>
+
+  <!-- ===== canvas ===== -->
+  <div id="canvas-wrap">
+    <svg id="canvas">
+      <g id="viewport">
+        <g id="grid-layer"></g>
+        <g id="elements-layer"></g>
+        <g id="overlay-layer"></g>
+      </g>
+    </svg>
+    <div id="edit-layer"></div>
+  </div>
+
+  <!-- ===== status bar ===== -->
+  <div id="statusbar"><span id="status">Loading…</span></div>
+
+  <!-- ===== sidebar ===== -->
+  <div id="sidebar">
+    <div id="tabs">
+      <button class="tab active" data-panel="panel-json">JSON</button>
+      <button class="tab" data-panel="panel-style">Style</button>
+      <button class="tab" data-panel="panel-help">Help</button>
+    </div>
+
+    <!-- JSON panel -->
+    <div id="panel-json" class="panel active">
+      <div class="btn-row">
+        <button id="btn-apply-json" class="primary" title="Replace the canvas with this JSON">Draw JSON</button>
+        <button id="btn-append-json" title="Add these elements to the current canvas">Add to canvas</button>
+      </div>
+      <textarea id="json-editor" spellcheck="false"
+        placeholder='Paste LLM-generated JSON here, e.g. {"elements":[{"type":"latex","x":40,"y":40,"latex":"E=mc^2"}]}'></textarea>
+      <div id="json-warnings"></div>
+      <div class="btn-row">
+        <button id="btn-copy-json" title="Copy the current canvas as JSON">Copy JSON</button>
+        <button id="btn-copy-prompt" title="Copy a prompt that teaches any LLM this JSON format">Copy LLM prompt</button>
+      </div>
+      <div class="btn-row">
+        <button id="btn-open-json" title="Open a .json file">Open…</button>
+        <button id="btn-download-json" title="Save the canvas as a .json file">Save .json</button>
+      </div>
+      <select id="example-select" title="Load an example drawing">
+        <option value="">Load an example…</option>
+      </select>
+    </div>
+
+    <!-- Style panel -->
+    <div id="panel-style" class="panel">
+      <h3>Style</h3>
+      <div class="row">
+        <label>Stroke</label>
+        <input type="color" id="inp-stroke" value="#1e1e1e">
+        <label class="tb-check"><input type="checkbox" id="inp-stroke-none"> none</label>
+      </div>
+      <div class="row">
+        <label>Fill</label>
+        <input type="color" id="inp-fill" value="#a8d5ff">
+        <label class="tb-check"><input type="checkbox" id="inp-fill-none" checked> none</label>
+      </div>
+      <div class="row">
+        <label>Stroke width</label>
+        <input type="range" id="inp-strokewidth" min="0.5" max="16" step="0.5" value="2">
+        <span id="lbl-strokewidth">2</span>
+      </div>
+      <div class="row">
+        <label>Opacity</label>
+        <input type="range" id="inp-opacity" min="0.05" max="1" step="0.05" value="1">
+        <span id="lbl-opacity">100%</span>
+      </div>
+      <div class="row">
+        <label>Line style</label>
+        <select id="sel-dash" class="grow">
+          <option value="solid">solid</option>
+          <option value="dashed">dashed</option>
+          <option value="dotted">dotted</option>
+        </select>
+      </div>
+      <div class="row">
+        <label>Font size</label>
+        <input type="number" id="inp-fontsize" min="4" max="200" value="20" class="grow">
+      </div>
+      <h3>Arrowheads</h3>
+      <div class="row">
+        <label>Start</label>
+        <select id="sel-start-head" class="grow">
+          <option value="none">none</option>
+          <option value="arrow">arrow</option>
+          <option value="triangle">triangle</option>
+          <option value="dot">dot</option>
+          <option value="bar">bar</option>
+        </select>
+      </div>
+      <div class="row">
+        <label>End</label>
+        <select id="sel-end-head" class="grow">
+          <option value="none">none</option>
+          <option value="arrow">arrow</option>
+          <option value="triangle" selected>triangle</option>
+          <option value="dot">dot</option>
+          <option value="bar">bar</option>
+        </select>
+      </div>
+      <h3>Arrange</h3>
+      <div class="btn-row">
+        <button id="btn-front" title="Bring selection to front ( ] )">To front</button>
+        <button id="btn-back" title="Send selection to back ( [ )">To back</button>
+      </div>
+      <div class="btn-row">
+        <button id="btn-duplicate" title="Duplicate selection (Ctrl+D)">Duplicate</button>
+        <button id="btn-delete" title="Delete selection (Del)">Delete</button>
+      </div>
+      <p style="color: var(--muted); font-size: 12px;">
+        Changes apply to the current selection, and become the defaults for new shapes.
+      </p>
+    </div>
+
+    <!-- Help panel -->
+    <div id="panel-help" class="panel">
+      <h3>LLM workflow</h3>
+      <p>
+        1. Click <b>Copy LLM prompt</b> (JSON tab) and paste it into any LLM.<br>
+        2. Ask it to draw something ("draw a free-body diagram of a pendulum").<br>
+        3. Paste its JSON reply into the JSON tab and hit <b>Draw JSON</b> —
+        or just paste it anywhere on the canvas (Ctrl+V).
+      </p>
+      <p>Markdown code fences around the JSON are stripped automatically.
+        The full format is documented in <code>SCHEMA.md</code>.</p>
+
+      <h3>LaTeX</h3>
+      <p>Press <code>X</code> and click the canvas to place math
+        (rendered to SVG with MathJax). Double-click any math or text to
+        edit it.</p>
+
+      <h3>Images</h3>
+      <p>Click 🖼, drag &amp; drop an image file, or paste one from the
+        clipboard — then write and draw over it with any tool.</p>
+
+      <h3>Keyboard</h3>
+      <table>
+        <tr><td>V H R O D L A P T X E</td><td>tools</td></tr>
+        <tr><td>Space / middle-drag</td><td>pan</td></tr>
+        <tr><td>Ctrl+wheel</td><td>zoom (wheel alone pans)</td></tr>
+        <tr><td>Ctrl+Z / Ctrl+Shift+Z</td><td>undo / redo</td></tr>
+        <tr><td>Ctrl+C / V / D</td><td>copy / paste / duplicate</td></tr>
+        <tr><td>Del</td><td>delete selection</td></tr>
+        <tr><td>Arrows (+Shift)</td><td>nudge 1px (10px)</td></tr>
+        <tr><td>[ / ]</td><td>send back / bring forward</td></tr>
+        <tr><td>Ctrl+A, Esc</td><td>select all / deselect</td></tr>
+        <tr><td>Ctrl+1 / Ctrl+0</td><td>zoom fit / reset view</td></tr>
+        <tr><td>Shift while drawing</td><td>square / snap angle</td></tr>
+      </table>
+
+      <h3>Autosave</h3>
+      <p>The canvas is saved in your browser automatically and restored on
+        reload. Use <b>Save .json</b> for a portable copy.</p>
+    </div>
+  </div>
+</div>
+
+<input type="file" id="file-image" class="hidden-input" accept="image/*" multiple>
+<input type="file" id="file-json" class="hidden-input" accept=".json,application/json">
+
+<script src="js/util.js"></script>
+<script src="js/schema.js"></script>
+<script src="js/render.js"></script>
+<script src="js/examples.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

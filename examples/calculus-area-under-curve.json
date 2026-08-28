@@ -1,0 +1,125 @@
+{
+  "background": "#ffffff",
+  "elements": [
+    {
+      "type": "latex",
+      "x": 190,
+      "y": 90,
+      "fontSize": 26,
+      "displayMode": true,
+      "latex": "\\int_a^b f(x)\\,dx \\;=\\; F(b) - F(a)"
+    },
+    {
+      "type": "path",
+      "d": "M 240 520 L 240 430 C 300 360, 420 360, 480 430 L 480 520 Z",
+      "stroke": "none",
+      "fill": "#aed6f1",
+      "opacity": 0.7
+    },
+    {
+      "type": "arrow",
+      "points": [
+        [
+          70,
+          520
+        ],
+        [
+          640,
+          520
+        ]
+      ],
+      "strokeWidth": 2,
+      "endArrowhead": "triangle"
+    },
+    {
+      "type": "arrow",
+      "points": [
+        [
+          100,
+          560
+        ],
+        [
+          100,
+          150
+        ]
+      ],
+      "strokeWidth": 2,
+      "endArrowhead": "triangle"
+    },
+    {
+      "type": "path",
+      "d": "M 160 500 C 280 330, 440 330, 560 500",
+      "stroke": "#1a5276",
+      "strokeWidth": 3,
+      "fill": "transparent"
+    },
+    {
+      "type": "line",
+      "points": [
+        [
+          240,
+          520
+        ],
+        [
+          240,
+          430
+        ]
+      ],
+      "stroke": "#5d6d7e",
+      "strokeWidth": 1.5,
+      "dash": "dashed"
+    },
+    {
+      "type": "line",
+      "points": [
+        [
+          480,
+          520
+        ],
+        [
+          480,
+          430
+        ]
+      ],
+      "stroke": "#5d6d7e",
+      "strokeWidth": 1.5,
+      "dash": "dashed"
+    },
+    {
+      "type": "latex",
+      "x": 233,
+      "y": 528,
+      "latex": "a",
+      "fontSize": 20
+    },
+    {
+      "type": "latex",
+      "x": 474,
+      "y": 528,
+      "latex": "b",
+      "fontSize": 20
+    },
+    {
+      "type": "latex",
+      "x": 616,
+      "y": 532,
+      "latex": "x",
+      "fontSize": 20
+    },
+    {
+      "type": "latex",
+      "x": 76,
+      "y": 152,
+      "latex": "y",
+      "fontSize": 20
+    },
+    {
+      "type": "latex",
+      "x": 500,
+      "y": 350,
+      "latex": "y = f(x)",
+      "fontSize": 22,
+      "fill": "#1a5276"
+    }
+  ]
+}

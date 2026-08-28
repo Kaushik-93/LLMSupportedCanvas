@@ -1,0 +1,152 @@
+{
+  "background": "#ffffff",
+  "elements": [
+    {
+      "type": "latex",
+      "x": 120,
+      "y": 60,
+      "fontSize": 24,
+      "displayMode": true,
+      "latex": "\\text{Block on an incline:}\\quad ma = mg\\sin\\theta - \\mu\\, mg\\cos\\theta"
+    },
+    {
+      "type": "polygon",
+      "points": [
+        [
+          100,
+          500
+        ],
+        [
+          600,
+          500
+        ],
+        [
+          600,
+          260
+        ]
+      ],
+      "stroke": "#1e1e1e",
+      "fill": "#f1e8d8",
+      "strokeWidth": 2.5
+    },
+    {
+      "type": "rect",
+      "x": 299,
+      "y": 332,
+      "width": 80,
+      "height": 50,
+      "angle": -25.6,
+      "stroke": "#8a4b08",
+      "fill": "#e8b06a",
+      "strokeWidth": 2.5,
+      "label": "m",
+      "labelSize": 20
+    },
+    {
+      "type": "arrow",
+      "points": [
+        [
+          339,
+          357
+        ],
+        [
+          339,
+          480
+        ]
+      ],
+      "stroke": "#c0392b",
+      "strokeWidth": 3,
+      "endArrowhead": "triangle"
+    },
+    {
+      "type": "arrow",
+      "points": [
+        [
+          339,
+          357
+        ],
+        [
+          287,
+          249
+        ]
+      ],
+      "stroke": "#2471a3",
+      "strokeWidth": 3,
+      "endArrowhead": "triangle"
+    },
+    {
+      "type": "arrow",
+      "points": [
+        [
+          339,
+          357
+        ],
+        [
+          430,
+          313
+        ]
+      ],
+      "stroke": "#1e8449",
+      "strokeWidth": 3,
+      "endArrowhead": "triangle"
+    },
+    {
+      "type": "latex",
+      "x": 348,
+      "y": 462,
+      "latex": "mg",
+      "fontSize": 22,
+      "fill": "#c0392b"
+    },
+    {
+      "type": "latex",
+      "x": 258,
+      "y": 228,
+      "latex": "\\vec{N}",
+      "fontSize": 22,
+      "fill": "#2471a3"
+    },
+    {
+      "type": "latex",
+      "x": 438,
+      "y": 292,
+      "latex": "\\vec{f}",
+      "fontSize": 22,
+      "fill": "#1e8449"
+    },
+    {
+      "type": "arc",
+      "cx": 100,
+      "cy": 500,
+      "radius": 70,
+      "startAngle": -25.6,
+      "endAngle": 0,
+      "stroke": "#7d3c98",
+      "strokeWidth": 2
+    },
+    {
+      "type": "latex",
+      "x": 178,
+      "y": 470,
+      "latex": "\\theta",
+      "fontSize": 22,
+      "fill": "#7d3c98"
+    },
+    {
+      "type": "line",
+      "points": [
+        [
+          40,
+          500
+        ],
+        [
+          660,
+          500
+        ]
+      ],
+      "stroke": "#909497",
+      "strokeWidth": 1.5,
+      "dash": "dashed"
+    }
+  ]
+}
