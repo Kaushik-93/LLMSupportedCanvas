@@ -1,9 +1,10 @@
-# Canvas JSON Schema
+# Sketchmind JSON Schema
 
-This document specifies the JSON format the canvas draws. It is designed to be
-**LLM-friendly**: ask any LLM to produce this JSON (the app's **Copy LLM
-prompt** button gives you a ready-made prompt), paste the reply into the JSON
-panel — or straight onto the canvas with `Ctrl+V` — and it is plotted.
+This document specifies the JSON format [Sketchmind](README.md) draws. It is
+designed to be **LLM-friendly**: ask any LLM to produce this JSON (the app's
+**Copy LLM prompt** button gives you a ready-made prompt), paste the reply
+into the JSON panel — or straight onto the canvas with `Ctrl+V`, or streamed
+in chunk by chunk (see [Streaming](README.md#streaming)) — and it is plotted.
 
 The importer is deliberately forgiving. Markdown code fences and surrounding
 prose are stripped, common aliases are accepted (see [Aliases](#aliases)), and
@@ -165,3 +166,24 @@ The exact prompt the app copies to your clipboard lives in
 
 Works well with structured-output / JSON modes; with plain chat models the
 importer's fence-stripping usually copes with the extra prose.
+
+## Streaming the JSON
+
+Sketchmind can also draw elements as this JSON is *still arriving* — see
+[Streaming](README.md#streaming) in the README for the API. The incremental
+parser only understands the standard document shape at the top of this file:
+
+```json
+{ "background": "#ffffff", "elements": [ {...}, {...}, {...} ] }
+```
+
+(or `shapes`/`objects`/`items`/`drawing` in place of `elements`). It watches
+for that key's array and, from there, emits each `{...}` element the instant
+its closing brace arrives — it does not need the rest of the document (the
+closing `]}`) to exist yet, and copes with a chunk boundary landing anywhere,
+including inside a string or an escape sequence. `background` is picked up
+early if it appears (as it usually does) before the elements array. Once the
+full document is available, it is re-parsed once with the same forgiving
+`normalizeDocument()` used everywhere else, so aliases, coercions, and
+warnings all apply exactly as they would to a non-streamed reply — the
+incremental pass is only ever a live preview.

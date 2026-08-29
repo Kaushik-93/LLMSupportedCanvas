@@ -1,0 +1,47 @@
+{
+  "name": "sketchmind",
+  "version": "1.0.0",
+  "description": "An infinite drawing canvas whose native file format is LLM-friendly JSON — LLMs draw diagrams, math, and image annotations onto it, streaming in as they generate.",
+  "keywords": [
+    "canvas",
+    "llm",
+    "diagram",
+    "drawing",
+    "json",
+    "excalidraw",
+    "tldraw",
+    "latex",
+    "mathjax",
+    "streaming",
+    "agent"
+  ],
+  "license": "MIT",
+  "author": "Kaushik Sathyanath Singh",
+  "homepage": "./README.md",
+  "main": "embed/sketchmind-embed.js",
+  "browser": "embed/sketchmind-embed.js",
+  "unpkg": "embed/sketchmind-embed.js",
+  "bin": {
+    "sketchmind": "bin/cli.js"
+  },
+  "files": [
+    "index.html",
+    "css",
+    "js",
+    "embed",
+    "docs",
+    "examples",
+    "tools",
+    "bin",
+    "SCHEMA.md",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=14"
+  },
+  "scripts": {
+    "start": "node bin/cli.js",
+    "build:embed": "node tools/build-embed.mjs"
+  }
+}

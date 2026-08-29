@@ -1,0 +1,642 @@
+{
+  "background": "#dff1fb",
+  "elements": [
+    {
+      "type": "text",
+      "x": 430,
+      "y": 30,
+      "text": "The Water Cycle",
+      "fontSize": 32,
+      "bold": true,
+      "fill": "#1e5170",
+      "align": "center"
+    },
+    {
+      "type": "line",
+      "points": [
+        [
+          203,
+          110
+        ],
+        [
+          227,
+          110
+        ]
+      ],
+      "stroke": "#f6c945",
+      "strokeWidth": 6
+    },
+    {
+      "type": "line",
+      "points": [
+        [
+          185,
+          155
+        ],
+        [
+          202,
+          172
+        ]
+      ],
+      "stroke": "#f6c945",
+      "strokeWidth": 6
+    },
+    {
+      "type": "line",
+      "points": [
+        [
+          140,
+          173
+        ],
+        [
+          140,
+          197
+        ]
+      ],
+      "stroke": "#f6c945",
+      "strokeWidth": 6
+    },
+    {
+      "type": "line",
+      "points": [
+        [
+          95,
+          155
+        ],
+        [
+          78,
+          172
+        ]
+      ],
+      "stroke": "#f6c945",
+      "strokeWidth": 6
+    },
+    {
+      "type": "line",
+      "points": [
+        [
+          77,
+          110
+        ],
+        [
+          53,
+          110
+        ]
+      ],
+      "stroke": "#f6c945",
+      "strokeWidth": 6
+    },
+    {
+      "type": "line",
+      "points": [
+        [
+          95,
+          65
+        ],
+        [
+          78,
+          48
+        ]
+      ],
+      "stroke": "#f6c945",
+      "strokeWidth": 6
+    },
+    {
+      "type": "line",
+      "points": [
+        [
+          140,
+          47
+        ],
+        [
+          140,
+          23
+        ]
+      ],
+      "stroke": "#f6c945",
+      "strokeWidth": 6
+    },
+    {
+      "type": "line",
+      "points": [
+        [
+          185,
+          65
+        ],
+        [
+          202,
+          48
+        ]
+      ],
+      "stroke": "#f6c945",
+      "strokeWidth": 6
+    },
+    {
+      "type": "ellipse",
+      "cx": 140,
+      "cy": 110,
+      "r": 55,
+      "fill": "#f6c945",
+      "stroke": "#d69f14",
+      "strokeWidth": 3
+    },
+    {
+      "type": "polygon",
+      "points": [
+        [
+          0,
+          560
+        ],
+        [
+          160,
+          430
+        ],
+        [
+          260,
+          520
+        ],
+        [
+          380,
+          410
+        ],
+        [
+          520,
+          560
+        ]
+      ],
+      "fill": "#8bab7c",
+      "stroke": "#5c7a52",
+      "strokeWidth": 2
+    },
+    {
+      "type": "polygon",
+      "points": [
+        [
+          360,
+          560
+        ],
+        [
+          520,
+          470
+        ],
+        [
+          660,
+          560
+        ]
+      ],
+      "fill": "#6c9260",
+      "stroke": "#4d6b45",
+      "strokeWidth": 2
+    },
+    {
+      "type": "rect",
+      "x": 0,
+      "y": 560,
+      "width": 1200,
+      "height": 190,
+      "fill": "#3d7ea6"
+    },
+    {
+      "type": "curve",
+      "points": [
+        [
+          0,
+          582
+        ],
+        [
+          100,
+          598
+        ],
+        [
+          200,
+          582
+        ],
+        [
+          300,
+          598
+        ],
+        [
+          400,
+          582
+        ],
+        [
+          500,
+          598
+        ],
+        [
+          600,
+          582
+        ],
+        [
+          700,
+          598
+        ],
+        [
+          800,
+          582
+        ],
+        [
+          900,
+          598
+        ],
+        [
+          1000,
+          582
+        ],
+        [
+          1100,
+          598
+        ],
+        [
+          1200,
+          582
+        ]
+      ],
+      "stroke": "#7fc4e8",
+      "strokeWidth": 3
+    },
+    {
+      "type": "curve",
+      "points": [
+        [
+          0,
+          622
+        ],
+        [
+          100,
+          638
+        ],
+        [
+          200,
+          622
+        ],
+        [
+          300,
+          638
+        ],
+        [
+          400,
+          622
+        ],
+        [
+          500,
+          638
+        ],
+        [
+          600,
+          622
+        ],
+        [
+          700,
+          638
+        ],
+        [
+          800,
+          622
+        ],
+        [
+          900,
+          638
+        ],
+        [
+          1000,
+          622
+        ],
+        [
+          1100,
+          638
+        ],
+        [
+          1200,
+          622
+        ]
+      ],
+      "stroke": "#7fc4e8",
+      "strokeWidth": 3
+    },
+    {
+      "type": "curve",
+      "points": [
+        [
+          0,
+          662
+        ],
+        [
+          100,
+          678
+        ],
+        [
+          200,
+          662
+        ],
+        [
+          300,
+          678
+        ],
+        [
+          400,
+          662
+        ],
+        [
+          500,
+          678
+        ],
+        [
+          600,
+          662
+        ],
+        [
+          700,
+          678
+        ],
+        [
+          800,
+          662
+        ],
+        [
+          900,
+          678
+        ],
+        [
+          1000,
+          662
+        ],
+        [
+          1100,
+          678
+        ],
+        [
+          1200,
+          662
+        ]
+      ],
+      "stroke": "#7fc4e8",
+      "strokeWidth": 3
+    },
+    {
+      "type": "rect",
+      "x": 980,
+      "y": 430,
+      "width": 14,
+      "height": 60,
+      "fill": "#7a5230",
+      "stroke": "none"
+    },
+    {
+      "type": "ellipse",
+      "cx": 987,
+      "cy": 405,
+      "r": 42,
+      "fill": "#4f7d4a",
+      "stroke": "#345c33",
+      "strokeWidth": 2
+    },
+    {
+      "type": "ellipse",
+      "cx": 650,
+      "cy": 178,
+      "r": 42,
+      "fill": "#ffffff",
+      "stroke": "#cfd9e0",
+      "strokeWidth": 2
+    },
+    {
+      "type": "ellipse",
+      "cx": 700,
+      "cy": 155,
+      "r": 55,
+      "fill": "#ffffff",
+      "stroke": "#cfd9e0",
+      "strokeWidth": 2
+    },
+    {
+      "type": "ellipse",
+      "cx": 762,
+      "cy": 172,
+      "r": 45,
+      "fill": "#ffffff",
+      "stroke": "#cfd9e0",
+      "strokeWidth": 2
+    },
+    {
+      "type": "ellipse",
+      "cx": 706,
+      "cy": 198,
+      "r": 50,
+      "fill": "#ffffff",
+      "stroke": "#cfd9e0",
+      "strokeWidth": 2
+    },
+    {
+      "type": "ellipse",
+      "cx": 612,
+      "cy": 196,
+      "r": 32,
+      "fill": "#ffffff",
+      "stroke": "#cfd9e0",
+      "strokeWidth": 2
+    },
+    {
+      "type": "arrow",
+      "points": [
+        [
+          260,
+          555
+        ],
+        [
+          300,
+          420
+        ],
+        [
+          380,
+          300
+        ]
+      ],
+      "curved": true,
+      "stroke": "#4aa8d8",
+      "strokeWidth": 3,
+      "dash": "dashed",
+      "endArrowhead": "triangle"
+    },
+    {
+      "type": "arrow",
+      "points": [
+        [
+          520,
+          555
+        ],
+        [
+          560,
+          420
+        ],
+        [
+          600,
+          300
+        ]
+      ],
+      "curved": true,
+      "stroke": "#4aa8d8",
+      "strokeWidth": 3,
+      "dash": "dashed",
+      "endArrowhead": "triangle"
+    },
+    {
+      "type": "arrow",
+      "points": [
+        [
+          987,
+          365
+        ],
+        [
+          900,
+          300
+        ],
+        [
+          820,
+          245
+        ]
+      ],
+      "curved": true,
+      "stroke": "#4f9d4a",
+      "strokeWidth": 3,
+      "dash": "dashed",
+      "endArrowhead": "triangle"
+    },
+    {
+      "type": "arrow",
+      "points": [
+        [
+          650,
+          228
+        ],
+        [
+          605,
+          340
+        ]
+      ],
+      "stroke": "#4aa8d8",
+      "strokeWidth": 2.5,
+      "dash": "dashed",
+      "endArrowhead": "arrow"
+    },
+    {
+      "type": "arrow",
+      "points": [
+        [
+          700,
+          238
+        ],
+        [
+          680,
+          360
+        ]
+      ],
+      "stroke": "#4aa8d8",
+      "strokeWidth": 2.5,
+      "dash": "dashed",
+      "endArrowhead": "arrow"
+    },
+    {
+      "type": "arrow",
+      "points": [
+        [
+          742,
+          232
+        ],
+        [
+          762,
+          350
+        ]
+      ],
+      "stroke": "#4aa8d8",
+      "strokeWidth": 2.5,
+      "dash": "dashed",
+      "endArrowhead": "arrow"
+    },
+    {
+      "type": "arrow",
+      "points": [
+        [
+          460,
+          470
+        ],
+        [
+          430,
+          520
+        ],
+        [
+          400,
+          558
+        ]
+      ],
+      "curved": true,
+      "stroke": "#3d7ea6",
+      "strokeWidth": 6,
+      "endArrowhead": "arrow"
+    },
+    {
+      "type": "text",
+      "x": 300,
+      "y": 470,
+      "text": "① Evaporation",
+      "fontSize": 17,
+      "bold": true,
+      "fill": "#1e5170"
+    },
+    {
+      "type": "text",
+      "x": 630,
+      "y": 108,
+      "text": "② Condensation",
+      "fontSize": 17,
+      "bold": true,
+      "fill": "#1e5170"
+    },
+    {
+      "type": "text",
+      "x": 770,
+      "y": 290,
+      "text": "③ Precipitation",
+      "fontSize": 17,
+      "bold": true,
+      "fill": "#1e5170"
+    },
+    {
+      "type": "text",
+      "x": 415,
+      "y": 505,
+      "text": "④ Collection",
+      "fontSize": 17,
+      "bold": true,
+      "fill": "#1e5170"
+    },
+    {
+      "type": "text",
+      "x": 818,
+      "y": 255,
+      "text": "⑤ Transpiration",
+      "fontSize": 17,
+      "bold": true,
+      "fill": "#2e5c2b"
+    },
+    {
+      "type": "rect",
+      "x": 780,
+      "y": 578,
+      "width": 400,
+      "height": 172,
+      "rx": 10,
+      "fill": "rgba(255,255,255,0.9)",
+      "stroke": "#c7d4dc",
+      "strokeWidth": 1.5
+    },
+    {
+      "type": "text",
+      "x": 796,
+      "y": 594,
+      "fontSize": 14,
+      "fill": "#1e2530",
+      "text": "① Evaporation — the sun warms water; it rises as vapor.\n② Condensation — vapor cools into cloud droplets.\n③ Precipitation — rain or snow falls back to the ground.\n④ Collection — runoff gathers in rivers, lakes, oceans.\n⑤ Transpiration — plants release water vapor too."
+    }
+  ]
+}

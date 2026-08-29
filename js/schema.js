@@ -319,13 +319,109 @@ const Schema = (() => {
     const elements = rawElements.map(e => normalizeElement(e, ctx)).filter(Boolean);
 
     return {
-      doc: { type: 'llm-canvas', version: 1, background, elements },
+      doc: { type: 'sketchmind', version: 1, background, elements },
       warnings,
     };
   }
 
   function emptyDocument() {
-    return { type: 'llm-canvas', version: 1, background: '#ffffff', elements: [] };
+    return { type: 'sketchmind', version: 1, background: '#ffffff', elements: [] };
+  }
+
+  /*
+   * ---- streaming ----
+   *
+   * A tolerant, incremental scanner for the document shape produced while an
+   * LLM is *still generating* its JSON reply token-by-token. Feed it text as
+   * it arrives (in any chunk size, split anywhere — mid-string, mid-number,
+   * mid-escape) and it hands back each element object the moment its closing
+   * brace appears, without waiting for the rest of the document (the closing
+   * "]}" may not exist yet). This is what lets the canvas draw elements as
+   * an LLM streams them, instead of waiting for the whole reply.
+   *
+   * Only the standard shape is understood for incremental parsing:
+   *   {"background": "...", "elements": [ {...}, {...}, ... ] }
+   * (or the "shapes"/"objects"/"items"/"drawing" key aliases). Once the
+   * document is complete, re-parse the full text with normalizeDocument()
+   * for authoritative results — the incremental pass is a preview only.
+   *
+   * Usage:
+   *   const p = Schema.createStreamParser();
+   *   const { elements, background } = p.push(nextChunk); // raw (un-normalized) objects
+   *   // ...run each through Schema.normalizeElement(raw, ctx) and render...
+   */
+  function createStreamParser() {
+    const ELEMENTS_KEY_RE = /"(elements|shapes|objects|items|drawing)"\s*:\s*\[/;
+    const BACKGROUND_RE = /"(background|backgroundColor)"\s*:\s*"((?:[^"\\]|\\.)*)"/;
+
+    let buffer = '';
+    let arrayStart = -1;   // index just past the elements array's '[', or -1 until found
+    let cursor = 0;        // next index to resume scanning from
+    let depth = 0;         // brace depth within the current candidate object
+    let inString = false;
+    let escapeNext = false;
+    let objStart = -1;     // start index of the object currently being scanned, or -1
+    let closed = false;    // the elements array's ']' has been seen
+    let background = null;
+
+    function locateArrayStart() {
+      if (arrayStart !== -1 || closed) return;
+      const m = ELEMENTS_KEY_RE.exec(buffer);
+      if (m) { arrayStart = cursor = m.index + m[0].length; }
+      if (background === null) {
+        const prefix = arrayStart === -1 ? buffer : buffer.slice(0, arrayStart);
+        const bm = BACKGROUND_RE.exec(prefix);
+        if (bm) { try { background = JSON.parse(`"${bm[2]}"`); } catch (e) { /* ignore */ } }
+      }
+    }
+
+    /* Feed a chunk of text; returns newly-completed raw element objects. */
+    function push(chunk) {
+      buffer += chunk;
+      locateArrayStart();
+      const found = [];
+      if (arrayStart === -1 || closed) return { elements: found, background };
+
+      let i = cursor;
+      for (; i < buffer.length; i++) {
+        const ch = buffer[i];
+        if (inString) {
+          if (escapeNext) escapeNext = false;
+          else if (ch === '\\') escapeNext = true;
+          else if (ch === '"') inString = false;
+          continue;
+        }
+        if (ch === '"') { inString = true; continue; }
+        if (ch === '{') {
+          if (depth === 0) objStart = i;
+          depth++;
+          continue;
+        }
+        if (ch === '}') {
+          depth = Math.max(0, depth - 1);
+          if (depth === 0 && objStart !== -1) {
+            const raw = buffer.slice(objStart, i + 1);
+            objStart = -1;
+            try { found.push(JSON.parse(raw)); } catch (e) { /* malformed; skip */ }
+          }
+          continue;
+        }
+        if (depth === 0 && ch === ']') { closed = true; i++; break; }
+      }
+      cursor = i;
+      // Free memory once nothing earlier than the scan point can be needed again.
+      if (objStart === -1 && cursor > 2000) {
+        buffer = buffer.slice(cursor);
+        cursor = 0;
+        arrayStart = 0; // already located; only used for the "found?" check above
+      }
+      return { elements: found, background };
+    }
+
+    /* True if the array was left open (stream ended mid-document). */
+    function isTruncated() { return !closed; }
+
+    return { push, isTruncated };
   }
 
   /* Prompt handed to any LLM so its structured output plots directly. */
@@ -364,6 +460,7 @@ Guidelines:
   return {
     ELEMENT_TYPES, DEFAULTS, ARROWHEADS,
     normalizeDocument, normalizeElement, emptyDocument,
+    createStreamParser,
     LLM_PROMPT,
   };
 })();

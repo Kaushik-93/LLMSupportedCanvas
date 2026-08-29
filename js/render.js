@@ -85,6 +85,20 @@ const Render = (() => {
     }
   }
 
+  /* ---- shared, hidden SVG root for one-off getBBox() measurements ---- */
+
+  let measureSvg = null;
+  function ensureMeasureSvg() {
+    if (!measureSvg) {
+      measureSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      measureSvg.setAttribute('width', '0');
+      measureSvg.setAttribute('height', '0');
+      measureSvg.style.cssText = 'position:absolute; overflow:hidden; left:-99999px; top:-99999px;';
+      document.body.appendChild(measureSvg);
+    }
+    return measureSvg;
+  }
+
   /* ---- text measurement ---- */
 
   let textCtx = null;
@@ -458,10 +472,11 @@ const Render = (() => {
         return b || { x: 0, y: 0, w: 0, h: 0 };
       }
       case 'path': {
-        // measure via a throwaway node
+        // measure via a throwaway node in a private, always-available SVG
+        // root (not the app's own canvas — this file is also used standalone
+        // by the embeddable widget, where no particular id is guaranteed)
         const tmp = U.svgEl('path', { d: el.d });
-        const svg = document.getElementById('canvas');
-        svg.appendChild(tmp);
+        ensureMeasureSvg().appendChild(tmp);
         let b;
         try { b = tmp.getBBox(); } catch (e) { b = { x: 0, y: 0, width: 0, height: 0 }; }
         tmp.remove();

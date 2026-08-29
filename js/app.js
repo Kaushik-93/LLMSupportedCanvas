@@ -1,5 +1,5 @@
 /*
- * LLM Supported Canvas — main application.
+ * Sketchmind — main application.
  *
  * Wires together: schema (js/schema.js), renderer (js/render.js), and the
  * DOM shell in index.html. No build step; everything is plain browser JS.
@@ -33,7 +33,7 @@
   };
 
   const MAX_HISTORY = 100;
-  const STORAGE_KEY = 'llm-canvas-doc-v1';
+  const STORAGE_KEY = 'sketchmind-doc-v1';
 
   /* ================= DOM refs ================= */
 
@@ -1101,6 +1101,7 @@
   }
 
   function applyJSONText(text, mode) {
+    stream = null; // an explicit apply supersedes any in-progress streaming session
     const parsed = tryParseCanvasJSON(text);
     if (!parsed || !parsed.doc) {
       showWarnings(parsed ? parsed.warnings : ['Not valid JSON. Paste a JSON object with an "elements" array.']);
@@ -1127,9 +1128,152 @@
   }
 
   function refreshJsonPanel(force) {
-    if (!force && document.activeElement === jsonEditor) return;
+    // Don't clobber the box while its own text is mid-stream (its 'input'
+    // events are what's driving the parse — see streamBegin's `source`) or
+    // while the user's cursor is literally in it editing by hand.
+    if (!force && (document.activeElement === jsonEditor || (stream && stream.active && stream.source === 'textarea'))) return;
     jsonEditor.value = docJSON();
   }
+
+  /* ================= streaming ================= */
+  /*
+   * Renders elements onto the canvas as an LLM's JSON reply arrives, instead
+   * of waiting for the full document — so long diagrams appear progressively
+   * rather than all at once after a wait. Two entry points:
+   *
+   *  1. Programmatic: window.<Brand>.streamStart()/streamChunk(text)/streamEnd()
+   *     — feed it text as your own LLM call streams it in (no textarea
+   *     involved at all; useful when embedding the canvas in another app).
+   *  2. The JSON panel itself: with "Live draw" checked, typing or pasting
+   *     text that purely *grows* the box (the common shape of streamed or
+   *     typed text) is fed through the same engine live. Any edit that isn't
+   *     a pure append (a mid-document fix, a paste-over, a clear) falls back
+   *     to the normal explicit Draw JSON / Add to canvas flow untouched.
+   *
+   * A stream is one undo step: history is pushed once, at the first chunk.
+   */
+  let stream = null; // { parser, mode, active, fullText, source }
+
+  function streamBegin(mode = 'replace', source = 'api') {
+    pushHistory();
+    stream = { parser: Schema.createStreamParser(), mode, active: true, fullText: '', source };
+    if (mode === 'replace') { state.doc.elements = []; state.selection.clear(); }
+    render();
+    setStatus('Streaming…');
+    return stream;
+  }
+
+  /* Feed one chunk of raw text. Returns the number of elements it completed. */
+  function streamFeed(text) {
+    if (!stream || !stream.active) streamBegin('replace');
+    text = String(text);
+    stream.fullText += text;
+    const { elements } = stream.parser.push(text);
+    let added = 0;
+    if (elements.length) {
+      const ctx = { warnings: [], usedIds: new Set(state.doc.elements.map(e => e.id)) };
+      for (const raw of elements) {
+        const el = Schema.normalizeElement(raw, ctx);
+        if (el) { state.doc.elements.push(el); added++; }
+      }
+      render();
+    }
+    // Once the elements array has closed, check whether the whole document
+    // is now valid JSON; if so, finish here so the session always closes out
+    // (and the JSON panel resumes mirroring) without requiring a separate
+    // streamEnd() call — useful since not every caller remembers to make one.
+    if (stream.mode === 'replace' && !stream.parser.isTruncated()) {
+      const parsed = tryParseCanvasJSON(stream.fullText);
+      if (parsed && parsed.doc) { streamFinish(stream.fullText); return added; }
+    }
+    setStatus(stream.mode === 'append'
+      ? `Streaming… +${added} element(s), ${state.doc.elements.length} total.`
+      : `Streaming… ${state.doc.elements.length} element(s) so far.`);
+    return added;
+  }
+
+  /*
+   * End the session. In 'replace' mode, if the accumulated text is by now
+   * complete, valid JSON, this re-parses it once, authoritatively, so the
+   * final drawing exactly matches what a non-streamed Draw JSON would give
+   * (the incremental pass is only ever a preview). Callers should pass the
+   * full text they streamed when they have it; the JSON-panel path already
+   * keeps the authoritative copy in jsonEditor.value.
+   */
+  function streamFinish(fullText) {
+    if (!stream) return;
+    const wasReplace = stream.mode === 'replace';
+    fullText = fullText || stream.fullText;
+    stream.active = false;
+    if (wasReplace && fullText) {
+      const parsed = tryParseCanvasJSON(fullText);
+      if (parsed && parsed.doc) {
+        showWarnings(parsed.warnings);
+        state.doc = parsed.doc;
+        state.selection.clear();
+        render();
+        zoomToFit();
+        setStatus(`Streamed ${parsed.doc.elements.length} element(s)` +
+          (parsed.warnings.length ? ` · ${parsed.warnings.length} warning(s)` : '') + '.');
+        stream = null;
+        return;
+      }
+    }
+    setStatus(`Stream ended: ${state.doc.elements.length} element(s) drawn.`);
+    stream = null;
+  }
+
+  /* ---- wire the JSON textarea itself as a streaming source ---- */
+
+  let lastEditorValue = '';
+  jsonEditor.addEventListener('input', () => {
+    const val = jsonEditor.value;
+    if (!$('chk-livestream').checked) { lastEditorValue = val; return; }
+
+    const isPureAppend = val.startsWith(lastEditorValue) && val.length > lastEditorValue.length;
+    if (isPureAppend) {
+      if (!stream || !stream.active || stream.mode !== 'replace') streamBegin('replace', 'textarea');
+      streamFeed(val.slice(lastEditorValue.length));
+    } else if (stream && stream.active) {
+      // The user edited mid-document (not a stream) — stop live-drawing and
+      // hand back to the explicit Draw JSON / Add to canvas buttons.
+      stream = null;
+    }
+    lastEditorValue = val;
+  });
+
+  /* Type an example into the JSON panel a few characters at a time, as if an
+     LLM were streaming it — a way to see/demo the live-draw feature without
+     a real LLM call. */
+  let simulating = false;
+  async function simulateStream(text) {
+    if (simulating) return;
+    simulating = true;
+    $('btn-simulate-stream').disabled = true;
+    $('chk-livestream').checked = true;
+    stream = null;
+    jsonEditor.value = '';
+    lastEditorValue = '';
+    let i = 0;
+    while (i < text.length) {
+      const n = 8 + Math.floor(Math.random() * 24);
+      jsonEditor.value += text.slice(i, i + n);
+      jsonEditor.dispatchEvent(new Event('input'));
+      i += n;
+      await new Promise(r => setTimeout(r, 4 + Math.random() * 8));
+    }
+    streamFinish(jsonEditor.value);
+    refreshJsonPanel(true);
+    simulating = false;
+    $('btn-simulate-stream').disabled = false;
+  }
+
+  $('btn-simulate-stream').addEventListener('click', () => {
+    const preferred = 'Biology: digestive system (labeled image)';
+    const names = Object.keys(EXAMPLES);
+    const name = EXAMPLES[preferred] ? preferred : names[names.length - 1];
+    simulateStream(JSON.stringify(EXAMPLES[name]));
+  });
 
   $('btn-apply-json').addEventListener('click', () => applyJSONText(jsonEditor.value, 'replace'));
   $('btn-append-json').addEventListener('click', () => applyJSONText(jsonEditor.value, 'append'));
@@ -1426,6 +1570,12 @@
   function init() {
     let loaded = false;
     try {
+      // one-time migration from the old pre-rename storage key
+      const legacy = localStorage.getItem('llm-canvas-doc-v1');
+      if (legacy && !localStorage.getItem(STORAGE_KEY)) {
+        localStorage.setItem(STORAGE_KEY, legacy);
+        localStorage.removeItem('llm-canvas-doc-v1');
+      }
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
         const { doc } = Schema.normalizeDocument(JSON.parse(saved));
@@ -1459,12 +1609,31 @@
   }
 
   /* Programmatic API (also handy for LLM/agent integrations and tests). */
-  window.LLMCanvas = {
+  window.Sketchmind = {
     loadJSON: (obj, mode = 'replace') => applyJSONText(typeof obj === 'string' ? obj : JSON.stringify(obj), mode),
     getJSON: () => JSON.parse(docJSON()),
     getPrompt: () => Schema.LLM_PROMPT,
     zoomToFit,
     state,
+
+    /*
+     * Streaming: feed text as your own LLM call streams it in, and elements
+     * are drawn the instant each one completes, instead of waiting for the
+     * full JSON reply. Example:
+     *
+     *   Sketchmind.streamStart();
+     *   for await (const chunk of llmResponseStream) Sketchmind.streamChunk(chunk);
+     *   Sketchmind.streamEnd();
+     *
+     * streamChunk() returns how many elements that chunk completed.
+     * mode: 'replace' (default) clears the canvas first and, once the JSON
+     * is complete, does one authoritative re-parse so the final drawing is
+     * pixel-identical to a non-streamed loadJSON(); 'append' adds onto
+     * whatever is already on the canvas and skips that final step.
+     */
+    streamStart: (mode = 'replace') => { streamBegin(mode); },
+    streamChunk: (text) => streamFeed(text),
+    streamEnd: (fullText) => streamFinish(fullText),
   };
 
   init();

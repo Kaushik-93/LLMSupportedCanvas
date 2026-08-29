@@ -1,0 +1,1010 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sketchmind Docs</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✏️</text></svg>">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+  :root {
+    --paper: #f2f4f9;
+    --surface: #ffffff;
+    --surface-2: #eaeef5;
+    --ink: #19212e;
+    --muted: #5c6779;
+    --faint: #8993a3;
+    --line: #d8dee7;
+    --line-soft: #e7eaf1;
+    --accent: #2f6fb0;
+    --accent-ink: #ffffff;
+    --accent-soft: #e3edfa;
+    --warm: #c05f24;
+    --warm-soft: #f7e7da;
+    --shadow: rgba(24, 35, 58, 0.09);
+    --illo-mat: #ffffff;
+    --illo-border: #d8dee7;
+    --radius: 10px;
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #0e131c;
+      --surface: #151b26;
+      --surface-2: #1b2330;
+      --ink: #e7ebf3;
+      --muted: #9aa4b6;
+      --faint: #6c7688;
+      --line: #29323f;
+      --line-soft: #212a37;
+      --accent: #74acdf;
+      --accent-ink: #0c1520;
+      --accent-soft: #1c2c3f;
+      --warm: #e28a4e;
+      --warm-soft: #33241a;
+      --shadow: rgba(0, 0, 0, 0.45);
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #0e131c;
+    --surface: #151b26;
+    --surface-2: #1b2330;
+    --ink: #e7ebf3;
+    --muted: #9aa4b6;
+    --faint: #6c7688;
+    --line: #29323f;
+    --line-soft: #212a37;
+    --accent: #74acdf;
+    --accent-ink: #0c1520;
+    --accent-soft: #1c2c3f;
+    --warm: #e28a4e;
+    --warm-soft: #33241a;
+    --shadow: rgba(0, 0, 0, 0.45);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  body {
+    margin: 0;
+    background:
+      radial-gradient(var(--line-soft) 1px, transparent 1.4px) 0 0 / 26px 26px,
+      var(--paper);
+    color: var(--ink);
+    font-family: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+    font-size: 15.5px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 { font-family: "Big Shoulders Display", "IBM Plex Sans", sans-serif; text-wrap: balance; margin: 0; }
+  code, pre, .mono { font-family: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace; }
+
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  a:focus-visible, button:focus-visible, summary:focus-visible {
+    outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px;
+  }
+
+  .page { max-width: 1240px; margin: 0 auto; padding: 0 28px 80px; }
+
+  /* ---------- hero ---------- */
+
+  .hero {
+    padding: 56px 4px 40px;
+    display: flex; flex-direction: column; gap: 18px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 8px;
+  }
+  .hero-top { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .wordmark {
+    font-size: clamp(40px, 6vw, 64px);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 0.95;
+  }
+  .wordmark .dim { color: var(--muted); font-weight: 700; }
+  .hero-badges { display: flex; gap: 8px; flex-wrap: wrap; }
+  .badge {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 12px;
+    padding: 4px 9px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .tagline { font-size: 19px; color: var(--muted); max-width: 60ch; }
+  .tagline strong { color: var(--ink); font-weight: 600; }
+
+  .install-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 4px; }
+  .install-pill {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--ink); color: var(--paper);
+    border-radius: 999px; padding: 10px 8px 10px 18px;
+    font-family: "IBM Plex Mono", monospace; font-size: 14.5px;
+  }
+  :root:not([data-theme="light"]) .install-pill,
+  :root[data-theme="dark"] .install-pill { background: var(--surface-2); color: var(--ink); border: 1px solid var(--line); }
+  .install-pill .prompt { opacity: 0.55; }
+  .copy-btn {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 12px;
+    background: rgba(255,255,255,0.12);
+    color: inherit;
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 999px;
+    padding: 6px 12px;
+    cursor: pointer;
+  }
+  :root:not([data-theme="light"]) .copy-btn,
+  :root[data-theme="dark"] .copy-btn { background: var(--surface); border-color: var(--line); }
+  .copy-btn:hover { background: rgba(255,255,255,0.22); }
+  :root:not([data-theme="light"]) .copy-btn:hover,
+  :root[data-theme="dark"] .copy-btn:hover { background: var(--surface-2); }
+  .install-note { font-size: 13px; color: var(--muted); }
+  .install-note code { background: var(--surface-2); padding: 1px 5px; border-radius: 4px; }
+
+  /* ---------- layout ---------- */
+
+  .layout { display: grid; grid-template-columns: 208px minmax(0, 1fr); gap: 44px; align-items: start; }
+  @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } }
+
+  .toc {
+    position: sticky; top: 24px;
+    display: flex; flex-direction: column; gap: 2px;
+    padding: 18px 0;
+    max-height: calc(100vh - 48px); overflow-y: auto;
+  }
+  @media (max-width: 860px) {
+    .toc { position: static; flex-direction: row; flex-wrap: wrap; gap: 6px 14px; max-height: none; padding: 16px 0; border-bottom: 1px solid var(--line); margin-bottom: 8px; }
+  }
+  .toc a {
+    color: var(--muted); font-size: 13.5px; padding: 5px 10px; border-radius: 6px;
+    border-left: 2px solid transparent;
+  }
+  @media (max-width: 860px) { .toc a { border-left: none; border-bottom: 2px solid transparent; padding: 3px 2px; } }
+  .toc a:hover { color: var(--ink); text-decoration: none; background: var(--surface-2); }
+  .toc a.active { color: var(--accent); border-left-color: var(--accent); font-weight: 600; background: var(--accent-soft); }
+  @media (max-width: 860px) { .toc a.active { background: none; border-bottom-color: var(--accent); } }
+  .toc-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--faint); padding: 10px 10px 4px; }
+  .toc-label:first-child { padding-top: 0; }
+
+  main { min-width: 0; }
+
+  section { padding: 46px 0; border-bottom: 1px solid var(--line-soft); }
+  section:last-of-type { border-bottom: none; }
+  .eyebrow {
+    font-family: "IBM Plex Mono", monospace; font-size: 12px; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 8px; display: block;
+  }
+  section h2 { font-size: clamp(26px, 3.4vw, 34px); font-weight: 800; margin-bottom: 14px; }
+  section > p.lead { font-size: 16.5px; color: var(--muted); max-width: 68ch; margin-bottom: 22px; }
+  h3 { font-size: 19px; font-weight: 700; margin: 30px 0 10px; }
+  h3:first-child { margin-top: 0; }
+  p { max-width: 70ch; }
+
+  /* ---------- code blocks ---------- */
+
+  .code-block {
+    position: relative;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow-x: auto;
+    margin: 14px 0;
+  }
+  .code-block pre { margin: 0; padding: 14px 16px; font-size: 13px; line-height: 1.6; white-space: pre; }
+  .code-block .copy-btn { position: absolute; top: 8px; right: 8px; background: var(--surface); border-color: var(--line); color: var(--muted); }
+  .code-block .copy-btn:hover { color: var(--ink); }
+  .tok-key { color: var(--accent); }
+  .tok-str { color: var(--warm); }
+  .tok-num { color: #3f8f5f; }
+  :root:not([data-theme="light"]) .tok-num, :root[data-theme="dark"] .tok-num { color: #6fbf8c; }
+  .tok-punc { color: var(--faint); }
+  .tok-com { color: var(--faint); font-style: italic; }
+
+  /* ---------- generic bits ---------- */
+
+  .prop-table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 10px 0 20px; }
+  .prop-table th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--faint); font-weight: 600; padding: 6px 12px 6px 0; border-bottom: 1px solid var(--line); }
+  .prop-table td { padding: 8px 12px 8px 0; border-bottom: 1px solid var(--line-soft); vertical-align: top; }
+  .prop-table tr:last-child td { border-bottom: none; }
+  .prop-table code { background: var(--surface-2); padding: 1px 5px; border-radius: 4px; font-size: 12.5px; }
+  .prop-table .col-name { white-space: nowrap; font-weight: 600; }
+
+  .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+  .chip { font-family: "IBM Plex Mono", monospace; font-size: 12px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px; padding: 3px 8px; color: var(--ink); }
+
+  .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 8px; }
+  .feature-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
+  .feature-card h4 { font-size: 15.5px; font-weight: 700; margin-bottom: 6px; }
+  .feature-card p { font-size: 13.5px; color: var(--muted); margin: 0; max-width: none; }
+
+  .type-group { margin-bottom: 32px; }
+  .type-group > .group-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--faint); margin-bottom: 10px; }
+  .type-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 12px; }
+  .type-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px 16px; }
+  .type-card .type-name { font-family: "IBM Plex Mono", monospace; font-weight: 600; font-size: 14px; color: var(--accent); }
+  .type-card p.desc { font-size: 13px; color: var(--muted); margin: 6px 0 10px; max-width: none; }
+  .type-card .code-block { margin: 0; }
+  .type-card .code-block pre { font-size: 12px; padding: 10px 12px; }
+
+  .alias-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .alias-table td { padding: 7px 10px 7px 0; border-bottom: 1px solid var(--line-soft); }
+  .alias-table td:first-child { white-space: nowrap; color: var(--muted); }
+  .alias-table code { background: var(--surface-2); padding: 1px 5px; border-radius: 4px; }
+  .arrow-sep { color: var(--faint); margin: 0 4px; }
+
+  .example-figure { margin: 20px 0 26px; }
+  .example-mat {
+    background: var(--illo-mat);
+    border: 1px solid var(--illo-border);
+    border-radius: var(--radius);
+    padding: 10px;
+    box-shadow: 0 6px 20px var(--shadow);
+  }
+  .example-mat svg { display: block; width: 100%; height: auto; border-radius: 4px; }
+  .example-caption { display: flex; justify-content: space-between; gap: 12px; margin-top: 10px; font-size: 13px; color: var(--muted); flex-wrap: wrap; }
+  .example-caption code { background: var(--surface-2); padding: 1px 5px; border-radius: 4px; }
+
+  .example-strip { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 700px) { .example-strip { grid-template-columns: 1fr; } }
+
+  .mini-examples { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+  .mini-examples .chip { font-family: "IBM Plex Sans", sans-serif; }
+
+  /* ---------- streaming demo ---------- */
+
+  .stream-demo {
+    display: grid; grid-template-columns: 1.15fr 1fr; gap: 0;
+    border: 1px solid var(--line); border-radius: var(--radius);
+    overflow: hidden; background: var(--surface); margin: 18px 0 8px;
+  }
+  @media (max-width: 620px) { .stream-demo { grid-template-columns: 1fr; } }
+  .stream-json {
+    background: var(--surface-2); padding: 16px 18px; font-size: 12.5px; line-height: 1.65;
+    border-right: 1px solid var(--line); min-height: 210px;
+  }
+  @media (max-width: 620px) { .stream-json { border-right: none; border-bottom: 1px solid var(--line); } }
+  .stream-json .cursor { display: inline-block; width: 7px; height: 1em; background: var(--accent); vertical-align: text-bottom; animation: blink 0.9s steps(1) infinite; }
+  @media (prefers-reduced-motion: reduce) { .stream-json .cursor { animation: none; } }
+  @keyframes blink { 50% { opacity: 0; } }
+  .stream-canvas-wrap { display: flex; align-items: center; justify-content: center; padding: 16px; }
+  .stream-canvas-wrap svg { width: 100%; height: auto; max-width: 260px; }
+  .stream-shape { opacity: 0; transform: scale(0.85); transform-origin: center; transition: opacity 0.28s ease, transform 0.28s ease; }
+  .stream-shape.on { opacity: 1; transform: scale(1); }
+  @media (prefers-reduced-motion: reduce) { .stream-shape { transition: none; } }
+  .stream-caption { padding: 10px 18px 14px; font-size: 12.5px; color: var(--muted); grid-column: 1 / -1; border-top: 1px solid var(--line); }
+
+  .api-table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 10px; }
+  .api-table th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--faint); padding: 6px 14px 6px 0; border-bottom: 1px solid var(--line); }
+  .api-table td { padding: 10px 14px 10px 0; border-bottom: 1px solid var(--line-soft); vertical-align: top; }
+  .api-table code.sig { background: var(--surface-2); padding: 2px 7px; border-radius: 5px; font-size: 12.5px; white-space: nowrap; }
+  .api-table td.desc { color: var(--muted); }
+
+  kbd {
+    font-family: "IBM Plex Mono", monospace; font-size: 11.5px; background: var(--surface-2);
+    border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; padding: 2px 6px;
+  }
+  .kbd-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  .kbd-table td { padding: 8px 14px 8px 0; border-bottom: 1px solid var(--line-soft); }
+  .kbd-table td:first-child { white-space: nowrap; width: 1%; }
+
+  footer { padding: 40px 4px 0; color: var(--muted); font-size: 13px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  footer a { color: var(--muted); }
+  footer a:hover { color: var(--ink); }
+
+  .callout {
+    background: var(--accent-soft); border: 1px solid var(--line); border-left: 3px solid var(--accent);
+    border-radius: 8px; padding: 12px 16px; font-size: 13.5px; margin: 16px 0; color: var(--ink);
+  }
+  .callout strong { color: var(--accent); }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <header class="hero">
+    <div class="hero-top">
+      <div class="wordmark">Sketch<span class="dim">mind</span></div>
+      <div class="hero-badges">
+        <span class="badge">MIT</span>
+        <span class="badge">zero dependencies</span>
+        <span class="badge">no build step</span>
+      </div>
+    </div>
+    <p class="tagline">An infinite drawing canvas whose native file format is <strong>LLM-friendly JSON</strong>.
+      Shapes, arrows, LaTeX math, image annotation — drawn from structured output, streamed in as it's generated.</p>
+    <div class="install-row">
+      <div class="install-pill">
+        <span class="prompt">$</span>
+        <span id="install-cmd">npx sketchmind</span>
+        <button class="copy-btn" data-copy="npx sketchmind">Copy</button>
+      </div>
+      <span class="install-note">Serves the app and opens your browser. No install step, nothing to configure.</span>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav class="toc" id="toc">
+      <span class="toc-label">Guide</span>
+      <a href="#overview">Overview</a>
+      <a href="#install">Install &amp; embed</a>
+      <a href="#features">Features</a>
+      <a href="#streaming">Streaming</a>
+      <span class="toc-label">Reference</span>
+      <a href="#schema">Document shape</a>
+      <a href="#elements">Element types</a>
+      <a href="#aliases">Aliases</a>
+      <a href="#api">Programmatic API</a>
+      <a href="#keyboard">Keyboard</a>
+      <span class="toc-label">More</span>
+      <a href="#examples">Examples</a>
+      <a href="#project-layout">Project layout</a>
+      <a href="#license">License</a>
+    </nav>
+
+    <main>
+
+      <section id="overview">
+        <span class="eyebrow">01 — Overview</span>
+        <h2>JSON in, drawing out.</h2>
+        <p class="lead">Sketchmind is a canvas — in the spirit of tldraw or Excalidraw — that speaks a JSON dialect
+          any LLM can write without special tooling. Ask a model for a diagram, paste its reply in, and it plots:
+          boxes, arrows, splines, arbitrary SVG paths, images, plain text, and rendered LaTeX. The canvas <em>is</em>
+          the JSON — round-trip it back to the model and ask for edits.</p>
+
+        <div class="code-block">
+          <pre><span class="tok-punc">{</span>
+  <span class="tok-key">"background"</span><span class="tok-punc">:</span> <span class="tok-str">"#ffffff"</span><span class="tok-punc">,</span>
+  <span class="tok-key">"elements"</span><span class="tok-punc">:</span> <span class="tok-punc">[</span>
+    <span class="tok-punc">{</span> <span class="tok-key">"type"</span><span class="tok-punc">:</span> <span class="tok-str">"latex"</span><span class="tok-punc">,</span> <span class="tok-key">"x"</span><span class="tok-punc">:</span> <span class="tok-num">40</span><span class="tok-punc">,</span> <span class="tok-key">"y"</span><span class="tok-punc">:</span> <span class="tok-num">40</span><span class="tok-punc">,</span> <span class="tok-key">"latex"</span><span class="tok-punc">:</span> <span class="tok-str">"E=mc^2"</span> <span class="tok-punc">}</span>
+  <span class="tok-punc">]</span>
+<span class="tok-punc">}</span></pre>
+        </div>
+
+        <p>The importer is deliberately forgiving: markdown code fences and surrounding prose are stripped,
+          common aliases (<code>rectangle</code>, <code>color</code>, <code>w</code>/<code>h</code>, flat point
+          arrays…) are normalized, and elements it can't salvage are skipped with a warning rather than failing
+          the whole document — plain chat models cope just as well as structured-output APIs.</p>
+      </section>
+
+      <section id="install">
+        <span class="eyebrow">02 — Install &amp; embed</span>
+        <h2>Run it, or drop it into your own app.</h2>
+
+        <h3>Quick start</h3>
+        <div class="code-block">
+          <pre><span class="tok-com"># serves the app and opens your browser — nothing to install</span>
+npx sketchmind
+
+<span class="tok-com"># flags</span>
+npx sketchmind --port 5173
+npx sketchmind --no-open</pre>
+          <button class="copy-btn" data-copy="npx sketchmind">Copy</button>
+        </div>
+
+        <h3>From a clone</h3>
+        <div class="code-block">
+          <pre>git clone &lt;this repo&gt; &amp;&amp; cd sketchmind
+open index.html          <span class="tok-com"># or: npx http-server .</span></pre>
+        </div>
+        <p>Plain browser JavaScript throughout — no framework, no bundler. The only external dependency is
+          MathJax (CDN by default); run <code>node tools/vendor-mathjax.mjs</code> once to vendor it locally
+          for fully offline use.</p>
+
+        <h3 id="component">Using it as a component in another project</h3>
+        <p>For dropping just the canvas into your own UI — call <code>draw(json)</code> and it renders — install
+          the package and use <code>embed/sketchmind-embed.js</code>: one dependency-free file, no React/Vue/anything
+          required to build it, so it works the same whether your project is plain HTML or bundler-based.</p>
+
+        <div class="code-block">
+          <pre>npm install /path/to/sketchmind   <span class="tok-com"># or, once published: npm install sketchmind</span></pre>
+        </div>
+
+        <p><strong>Plain HTML / any framework, via a script tag:</strong></p>
+        <div class="code-block">
+          <pre>&lt;div id="canvas" style="width:600px; height:400px;"&gt;&lt;/div&gt;
+&lt;script src="node_modules/sketchmind/embed/sketchmind-embed.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+  Sketchmind.draw({ elements: [{ type: "latex", x: 20, y: 20, latex: "E=mc^2" }] }, "#canvas");
+&lt;/script&gt;</pre>
+        </div>
+
+        <p><strong>With a bundler (Webpack / Vite / Next / etc.):</strong></p>
+        <div class="code-block">
+          <pre><span class="tok-key">import</span> Sketchmind <span class="tok-key">from</span> <span class="tok-str">"sketchmind"</span>;
+Sketchmind.draw(json, <span class="tok-str">"#canvas"</span>);</pre>
+        </div>
+
+        <p><strong>React:</strong></p>
+        <div class="code-block">
+          <pre><span class="tok-key">import</span> { useEffect, useRef } <span class="tok-key">from</span> <span class="tok-str">"react"</span>;
+<span class="tok-key">import</span> Sketchmind <span class="tok-key">from</span> <span class="tok-str">"sketchmind"</span>;
+
+<span class="tok-key">function</span> DiagramCanvas({ json }) {
+  <span class="tok-key">const</span> ref = useRef(<span class="tok-key">null</span>);
+  useEffect(() =&gt; {
+    <span class="tok-key">const</span> canvas = Sketchmind.create(ref.current);
+    canvas.draw(json);
+    <span class="tok-key">return</span> () =&gt; canvas.destroy();
+  }, [json]);
+  <span class="tok-key">return</span> &lt;div ref={ref} style={{ width: <span class="tok-str">"100%"</span>, height: <span class="tok-num">400</span> }} /&gt;;
+}</pre>
+        </div>
+
+        <p><strong>Vue:</strong></p>
+        <div class="code-block">
+          <pre>&lt;template&gt;&lt;div ref="el" style="width:100%; height:400px;"&gt;&lt;/div&gt;&lt;/template&gt;
+&lt;script setup&gt;
+<span class="tok-key">import</span> { onMounted, onUnmounted, ref, watch } <span class="tok-key">from</span> <span class="tok-str">"vue"</span>;
+<span class="tok-key">import</span> Sketchmind <span class="tok-key">from</span> <span class="tok-str">"sketchmind"</span>;
+<span class="tok-key">const</span> props = defineProps([<span class="tok-str">"json"</span>]);
+<span class="tok-key">const</span> el = ref(<span class="tok-key">null</span>);
+<span class="tok-key">let</span> canvas;
+onMounted(() =&gt; { canvas = Sketchmind.create(el.value); canvas.draw(props.json); });
+onUnmounted(() =&gt; canvas.destroy());
+watch(() =&gt; props.json, (j) =&gt; canvas.draw(j));
+&lt;/script&gt;</pre>
+        </div>
+
+        <p>The container needs an explicit width/height from your own CSS/layout — the widget fills whatever
+          you give it, auto-fitting the drawing on every <code>draw()</code>. It ships with mouse-wheel zoom
+          and drag-to-pan for viewing (pass <code>{ interactive: false }</code> as a third argument to disable
+          that); there's no toolbar, sidebar, or JSON panel — just the drawing surface.</p>
+
+        <table class="api-table">
+          <tr><th>Call</th><th>Description</th></tr>
+          <tr><td><code class="sig">Sketchmind.draw(json, target, options?)</code></td><td class="desc">One-liner: creates an instance on first call, reuses it after.</td></tr>
+          <tr><td><code class="sig">Sketchmind.create(target, options?)</code></td><td class="desc">Returns an instance without drawing anything yet.</td></tr>
+          <tr><td><code class="sig">instance.draw(json, mode?)</code></td><td class="desc"><code>'replace'</code> (default) or <code>'append'</code>.</td></tr>
+          <tr><td><code class="sig">instance.appendJSON(json)</code></td><td class="desc">Shorthand for <code>draw(json, 'append')</code>.</td></tr>
+          <tr><td><code class="sig">instance.streamStart() / .streamChunk(t) / .streamEnd()</code></td><td class="desc">Same streaming session API as the full app — see <a href="#streaming">Streaming</a>.</td></tr>
+          <tr><td><code class="sig">instance.getJSON() / .zoomToFit() / .clear() / .destroy()</code></td><td class="desc"></td></tr>
+        </table>
+        <p style="font-size:13px; color:var(--muted);"><code>target</code> is a CSS selector string or an element.
+          <code>options</code>: <code>{ interactive, autoFit, background, mathjaxUrl }</code>. Run
+          <code>npm run build:embed</code> after changing the core files to regenerate the bundle.</p>
+
+        <div class="callout">
+          <strong>Want the whole app instead?</strong> Toolbar, JSON panel, LaTeX tool, image import — point an
+          <code>&lt;iframe&gt;</code> at <code>index.html</code>, or copy the <code>css/</code> and <code>js/</code>
+          folders alongside your own page (<code>js/app.js</code> expects the element IDs declared in
+          <code>index.html</code>). Either way, talk to it through <a href="#api"><code>window.Sketchmind</code></a>.
+        </div>
+      </section>
+
+      <section id="features">
+        <span class="eyebrow">03 — Features</span>
+        <h2>What's built in.</h2>
+        <div class="feature-grid">
+          <div class="feature-card">
+            <h4>JSON in, drawing out</h4>
+            <p>Paste, drop, or <kbd>Ctrl</kbd>+<kbd>V</kbd> a JSON reply straight onto the canvas.</p>
+          </div>
+          <div class="feature-card">
+            <h4>Streams as it's generated</h4>
+            <p>Elements appear the instant their JSON completes — no wait for the full reply. <a href="#streaming">Details →</a></p>
+          </div>
+          <div class="feature-card">
+            <h4>LaTeX on the canvas</h4>
+            <p>Press <kbd>X</kbd>, click, type. Rendered to pure SVG with MathJax — faithful in every export.</p>
+          </div>
+          <div class="feature-card">
+            <h4>Any shape</h4>
+            <p>Beyond the built-ins, <code>path</code> accepts raw SVG path data for arbitrarily complex figures.</p>
+          </div>
+          <div class="feature-card">
+            <h4>Image import &amp; annotation</h4>
+            <p>Insert an image, then draw or label over it with every tool — numbered markers, leader lines, callouts.</p>
+          </div>
+          <div class="feature-card">
+            <h4>Full editor</h4>
+            <p>Move, resize, rotate, multi-select, undo/redo, z-order, style panel, pan/zoom, autosave.</p>
+          </div>
+          <div class="feature-card">
+            <h4>Round-trip</h4>
+            <p>The JSON panel always mirrors the live document — copy it back to an LLM and ask for changes.</p>
+          </div>
+          <div class="feature-card">
+            <h4>Clean export</h4>
+            <p>PNG (2×) and standalone SVG. Math is paths, not webfonts, so exports match what you see.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="streaming">
+        <span class="eyebrow">04 — Streaming</span>
+        <h2>Elements draw as the JSON arrives.</h2>
+        <p class="lead">Waiting for an entire diagram's JSON reply before drawing anything feels slow. Sketchmind
+          instead draws each element the moment its own JSON completes, while the rest of the document is still
+          being generated — the same idea as streaming text token-by-token, applied to the canvas.</p>
+
+        <div class="stream-demo" id="stream-demo">
+          <div class="stream-json mono" id="stream-json-el" aria-hidden="true"></div>
+          <div class="stream-canvas-wrap">
+            <svg viewBox="0 0 240 160" width="240" height="160">
+              <rect x="0" y="0" width="240" height="160" fill="none"></rect>
+              <rect class="stream-shape" data-step="1" x="24" y="70" width="70" height="50" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"></rect>
+              <ellipse class="stream-shape" data-step="2" cx="168" cy="60" rx="34" ry="34" fill="var(--warm-soft)" stroke="var(--warm)" stroke-width="2"></ellipse>
+              <path class="stream-shape" data-step="3" d="M 96 88 L 132 68" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"></path>
+              <path class="stream-shape" data-step="3" d="M 132 68 L 121 68 L 126 78 Z" fill="var(--ink)"></path>
+              <text class="stream-shape" data-step="4" x="30" y="140" font-family="IBM Plex Mono, monospace" font-size="13" fill="var(--ink)">it's alive</text>
+            </svg>
+          </div>
+          <div class="stream-caption">This box is literally running <code>streamChunk()</code> in a loop — not a video.</div>
+        </div>
+
+        <h3>Your own LLM integration</h3>
+        <div class="code-block">
+          <pre><span class="tok-key">Sketchmind</span>.streamStart();                 <span class="tok-com">// clears the canvas, opens a session</span>
+<span class="tok-key">for await</span> (<span class="tok-key">const</span> chunk <span class="tok-key">of</span> llmResponseStream) {
+  <span class="tok-key">Sketchmind</span>.streamChunk(chunk);          <span class="tok-com">// draws newly-completed elements immediately</span>
+}
+<span class="tok-key">Sketchmind</span>.streamEnd();                   <span class="tok-com">// re-parses the full text once, authoritatively</span></pre>
+          <button class="copy-btn" data-copy="Sketchmind.streamStart();
+for await (const chunk of llmResponseStream) {
+  Sketchmind.streamChunk(chunk);
+}
+Sketchmind.streamEnd();">Copy</button>
+        </div>
+
+        <ul>
+          <li><code>streamStart(mode)</code> — <code>'replace'</code> (default) clears the canvas first;
+            <code>'append'</code> adds onto what's already there.</li>
+          <li><code>streamChunk(text)</code> — any size chunk, split anywhere, even mid-string or mid-escape.
+            Returns how many elements that chunk completed.</li>
+          <li><code>streamEnd(fullText?)</code> — closes the session. In <code>'replace'</code> mode this re-parses
+            the complete text once so the final drawing is pixel-identical to a non-streamed <code>loadJSON()</code>.</li>
+        </ul>
+
+        <div class="callout">
+          <strong>Also live in the UI.</strong> The JSON panel's <b>Live draw</b> checkbox runs the same engine
+          on the textarea itself — text that purely <em>grows</em> the box (typing, or a piped stream) draws live;
+          editing mid-document falls back to the ordinary Draw JSON button. Click <b>▶ Simulate stream</b> in the
+          app to watch it with no LLM at all.
+        </div>
+
+        <p>The parser only understands the standard document shape below — it watches for the <code>elements</code>
+          key's array and emits each <code>{…}</code> object the instant its closing brace arrives, without needing
+          the rest of the document to exist yet.</p>
+      </section>
+
+      <section id="schema">
+        <span class="eyebrow">05 — Reference</span>
+        <h2>Document shape.</h2>
+        <p class="lead">Coordinates: <code>x</code> grows right, <code>y</code> grows down, origin top-left, in
+          pixels. The canvas is infinite; ~1200×800 is a good working area for a generated drawing.</p>
+
+        <div class="code-block">
+          <pre><span class="tok-punc">{</span>
+  <span class="tok-key">"background"</span><span class="tok-punc">:</span> <span class="tok-str">"#ffffff"</span><span class="tok-punc">,</span>
+  <span class="tok-key">"elements"</span><span class="tok-punc">:</span> <span class="tok-punc">[</span> ...elements <span class="tok-punc">]</span>
+<span class="tok-punc">}</span></pre>
+        </div>
+        <p>A bare JSON array of elements is also accepted, as are <code>shapes</code>, <code>objects</code>,
+          <code>items</code>, or <code>drawing</code> in place of <code>elements</code>.</p>
+
+        <h3>Common properties</h3>
+        <p>Every element accepts all of these (all optional):</p>
+        <table class="prop-table">
+          <tr><th>Property</th><th>Type</th><th>Default</th><th>Meaning</th></tr>
+          <tr><td class="col-name"><code>id</code></td><td>string</td><td>generated</td><td>Unique id (duplicates are re-assigned)</td></tr>
+          <tr><td class="col-name"><code>stroke</code></td><td>color</td><td><code>#1e1e1e</code></td><td>Outline color; <code>"transparent"</code>/<code>"none"</code> to hide</td></tr>
+          <tr><td class="col-name"><code>fill</code></td><td>color</td><td><code>transparent</code></td><td>Fill color</td></tr>
+          <tr><td class="col-name"><code>strokeWidth</code></td><td>number</td><td><code>2</code></td><td>Outline width</td></tr>
+          <tr><td class="col-name"><code>opacity</code></td><td>0–1</td><td><code>1</code></td><td>Element opacity</td></tr>
+          <tr><td class="col-name"><code>dash</code></td><td>string</td><td><code>solid</code></td><td><code>solid</code> / <code>dashed</code> / <code>dotted</code>, or an array like <code>[8,4]</code></td></tr>
+          <tr><td class="col-name"><code>angle</code></td><td>degrees</td><td><code>0</code></td><td>Rotation around the element's center</td></tr>
+          <tr><td class="col-name"><code>label</code></td><td>string</td><td>—</td><td>Short text centered on the shape</td></tr>
+          <tr><td class="col-name"><code>labelSize</code></td><td>number</td><td><code>16</code></td><td>Label font size</td></tr>
+          <tr><td class="col-name"><code>labelColor</code></td><td>color</td><td><code>#1e1e1e</code></td><td>Label color</td></tr>
+          <tr><td class="col-name"><code>labelLatex</code></td><td>bool</td><td><code>false</code></td><td>Render the label as LaTeX</td></tr>
+        </table>
+        <p>Labels on lines/arrows draw just above the midpoint — handy for flowchart edge labels like "yes"/"no".</p>
+      </section>
+
+      <section id="elements">
+        <span class="eyebrow">06 — Reference</span>
+        <h2>Element types.</h2>
+        <p class="lead">Sixteen element types cover boxes, connectors, arbitrary paths, text, math, images, and
+          groups. <code>x</code>/<code>y</code> are always the shape's top-left unless noted.</p>
+
+        <div class="type-group">
+          <div class="group-label">Boxes</div>
+          <div class="type-grid">
+            <div class="type-card">
+              <div class="type-name">rect</div>
+              <p class="desc"><code>rx</code> for corner radius.</p>
+              <div class="code-block"><pre>{"type":"rect","x":0,"y":0,
+ "width":120,"height":80,"rx":8}</pre></div>
+            </div>
+            <div class="type-card">
+              <div class="type-name">ellipse</div>
+              <p class="desc">Or as a circle: <code>{"cx","cy","r"}</code> / <code>{"cx","cy","rx","ry"}</code>.</p>
+              <div class="code-block"><pre>{"type":"ellipse","x":0,"y":0,
+ "width":100,"height":60}</pre></div>
+            </div>
+            <div class="type-card">
+              <div class="type-name">diamond</div>
+              <p class="desc">Bounding-box rhombus.</p>
+              <div class="code-block"><pre>{"type":"diamond","x":0,"y":0,
+ "width":120,"height":80}</pre></div>
+            </div>
+            <div class="type-card">
+              <div class="type-name">triangle</div>
+              <p class="desc">Isoceles, apex on top.</p>
+              <div class="code-block"><pre>{"type":"triangle","x":0,"y":0,
+ "width":100,"height":90}</pre></div>
+            </div>
+            <div class="type-card">
+              <div class="type-name">star</div>
+              <p class="desc"><code>points</code> = spike count, <code>innerRatio</code> = inner/outer radius.</p>
+              <div class="code-block"><pre>{"type":"star","x":0,"y":0,
+ "width":100,"height":100,
+ "points":5,"innerRatio":0.5}</pre></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="type-group">
+          <div class="group-label">Lines &amp; connectors</div>
+          <div class="type-grid">
+            <div class="type-card">
+              <div class="type-name">line</div>
+              <p class="desc">A polyline through <code>points</code>.</p>
+              <div class="code-block"><pre>{"type":"line",
+ "points":[[100,100],[200,150]]}</pre></div>
+            </div>
+            <div class="type-card">
+              <div class="type-name">arrow</div>
+              <p class="desc">Heads: <code>none|arrow|triangle|dot|bar</code>. <code>curved:true</code> for a spline.</p>
+              <div class="code-block"><pre>{"type":"arrow",
+ "points":[[0,0],[80,40]],
+ "endArrowhead":"triangle"}</pre></div>
+            </div>
+            <div class="type-card">
+              <div class="type-name">curve</div>
+              <p class="desc">Catmull-Rom spline through the points.</p>
+              <div class="code-block"><pre>{"type":"curve",
+ "points":[[0,0],[50,80],
+           [120,20]]}</pre></div>
+            </div>
+            <div class="type-card">
+              <div class="type-name">freedraw</div>
+              <p class="desc">A smoothed polyline — what the pencil tool draws.</p>
+              <div class="code-block"><pre>{"type":"freedraw",
+ "points":[[...], ...]}</pre></div>
+            </div>
+            <div class="type-card">
+              <div class="type-name">polygon</div>
+              <p class="desc">Closed; set <code>fill</code> to shade it.</p>
+              <div class="code-block"><pre>{"type":"polygon",
+ "fill":"#f1e8d8",
+ "points":[[100,500],
+           [600,500],
+           [600,260]]}</pre></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="type-group">
+          <div class="group-label">Custom &amp; arcs</div>
+          <div class="type-grid">
+            <div class="type-card">
+              <div class="type-name">path</div>
+              <p class="desc">Raw SVG path data — for anything complex or organic.</p>
+              <div class="code-block"><pre>{"type":"path",
+ "fill":"#aed6f1",
+ "d":"M0,0 C20,40 60,40 80,0 Z"}</pre></div>
+            </div>
+            <div class="type-card">
+              <div class="type-name">arc</div>
+              <p class="desc">Degrees, 0° = +x, growing clockwise. <code>closed:true</code> = pie wedge.</p>
+              <div class="code-block"><pre>{"type":"arc",
+ "cx":100,"cy":100,"radius":40,
+ "startAngle":0,"endAngle":90}</pre></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="type-group">
+          <div class="group-label">Text &amp; math</div>
+          <div class="type-grid">
+            <div class="type-card">
+              <div class="type-name">text</div>
+              <p class="desc"><code>align</code>: left/center/right. <code>\n</code> for line breaks.</p>
+              <div class="code-block"><pre>{"type":"text","x":0,"y":0,
+ "text":"Hello","fontSize":20,
+ "align":"left"}</pre></div>
+            </div>
+            <div class="type-card">
+              <div class="type-name">latex</div>
+              <p class="desc">MathJax → pure SVG. <code>displayMode:true</code> for larger operators.</p>
+              <div class="code-block"><pre>{"type":"latex","x":0,"y":0,
+ "latex":"\\int_0^1 x^2\\,dx"}</pre></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="type-group">
+          <div class="group-label">Media &amp; groups</div>
+          <div class="type-grid">
+            <div class="type-card">
+              <div class="type-name">image</div>
+              <p class="desc"><code>src</code>: a URL or data URI. Draw over it with any other tool.</p>
+              <div class="code-block"><pre>{"type":"image","x":0,"y":0,
+ "width":300,"height":200,
+ "src":"data:image/png;..."}</pre></div>
+            </div>
+            <div class="type-card">
+              <div class="type-name">group</div>
+              <p class="desc">Children use absolute coordinates; the group moves/rotates as one unit.</p>
+              <div class="code-block"><pre>{"type":"group",
+ "children":[ ...elements ]}</pre></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="aliases">
+        <span class="eyebrow">07 — Reference</span>
+        <h2>Aliases the importer accepts.</h2>
+        <p class="lead">LLM output varies in vocabulary, not just structure — the importer normalizes the common
+          spellings instead of rejecting them.</p>
+
+        <h3>Types</h3>
+        <table class="alias-table">
+          <tr><td><code>rectangle</code>, <code>box</code>, <code>square</code></td><td><span class="arrow-sep">→</span> <code>rect</code></td></tr>
+          <tr><td><code>circle</code>, <code>oval</code></td><td><span class="arrow-sep">→</span> <code>ellipse</code></td></tr>
+          <tr><td><code>rhombus</code></td><td><span class="arrow-sep">→</span> <code>diamond</code></td></tr>
+          <tr><td><code>poly</code></td><td><span class="arrow-sep">→</span> <code>polygon</code></td></tr>
+          <tr><td><code>polyline</code>, <code>segment</code></td><td><span class="arrow-sep">→</span> <code>line</code></td></tr>
+          <tr><td><code>connector</code>, <code>edge</code></td><td><span class="arrow-sep">→</span> <code>arrow</code></td></tr>
+          <tr><td><code>spline</code>, <code>bezier</code></td><td><span class="arrow-sep">→</span> <code>curve</code></td></tr>
+          <tr><td><code>pencil</code>, <code>pen</code>, <code>draw</code>, <code>scribble</code></td><td><span class="arrow-sep">→</span> <code>freedraw</code></td></tr>
+          <tr><td><code>math</code>, <code>equation</code>, <code>tex</code>, <code>formula</code>, <code>katex</code></td><td><span class="arrow-sep">→</span> <code>latex</code></td></tr>
+          <tr><td><code>label</code>, <code>textbox</code>, <code>caption</code></td><td><span class="arrow-sep">→</span> <code>text</code></td></tr>
+          <tr><td><code>img</code>, <code>picture</code>, <code>photo</code></td><td><span class="arrow-sep">→</span> <code>image</code></td></tr>
+        </table>
+        <p style="font-size:13px; color:var(--muted); margin-top:10px;">A missing <code>type</code> is inferred from whichever properties are present.</p>
+
+        <h3>Style &amp; geometry</h3>
+        <table class="alias-table">
+          <tr><td><code>color</code>, <code>strokeColor</code></td><td><span class="arrow-sep">→</span> <code>stroke</code></td></tr>
+          <tr><td><code>fillColor</code>, <code>background</code>, <code>backgroundColor</code></td><td><span class="arrow-sep">→</span> <code>fill</code></td></tr>
+          <tr><td><code>lineWidth</code>, <code>thickness</code></td><td><span class="arrow-sep">→</span> <code>strokeWidth</code></td></tr>
+          <tr><td><code>strokeStyle</code>, <code>lineStyle</code></td><td><span class="arrow-sep">→</span> <code>dash</code></td></tr>
+          <tr><td><code>rotation</code>, <code>rotate</code></td><td><span class="arrow-sep">→</span> <code>angle</code></td></tr>
+          <tr><td><code>w</code>, <code>h</code></td><td><span class="arrow-sep">→</span> <code>width</code>, <code>height</code></td></tr>
+          <tr><td><code>left</code>, <code>top</code></td><td><span class="arrow-sep">→</span> <code>x</code>, <code>y</code></td></tr>
+          <tr><td><code>vertices</code>, <code>pts</code></td><td><span class="arrow-sep">→</span> <code>points</code> (also accepts flat <code>[x1,y1,x2,y2,…]</code> or <code>{x,y}</code> objects)</td></tr>
+          <tr><td><code>content</code>, <code>value</code></td><td><span class="arrow-sep">→</span> <code>text</code></td></tr>
+          <tr><td><code>href</code>, <code>url</code></td><td><span class="arrow-sep">→</span> <code>image.src</code></td></tr>
+          <tr><td><code>size</code></td><td><span class="arrow-sep">→</span> <code>fontSize</code></td></tr>
+        </table>
+      </section>
+
+      <section id="api">
+        <span class="eyebrow">08 — Reference</span>
+        <h2>Programmatic API.</h2>
+        <p class="lead">This is the <strong>full app's</strong> API, available on <code>window.Sketchmind</code>
+          once <code>index.html</code> has loaded. Embedding just the canvas in another project? See the
+          <a href="#component">component API</a> in Install &amp; embed instead.</p>
+        <table class="api-table">
+          <tr><th>Call</th><th>Returns</th><th>Description</th></tr>
+          <tr><td><code class="sig">loadJSON(objOrString, mode)</code></td><td>—</td><td class="desc"><code>mode</code>: <code>'replace'</code> (default) or <code>'append'</code>. Accepts a JS object or a raw string.</td></tr>
+          <tr><td><code class="sig">getJSON()</code></td><td>object</td><td class="desc">The current document.</td></tr>
+          <tr><td><code class="sig">getPrompt()</code></td><td>string</td><td class="desc">The ready-made system prompt that teaches any LLM this format.</td></tr>
+          <tr><td><code class="sig">zoomToFit()</code></td><td>—</td><td class="desc">Fits the view to everything currently on the canvas.</td></tr>
+          <tr><td><code class="sig">streamStart(mode)</code></td><td>—</td><td class="desc">Opens a streaming session. See <a href="#streaming">Streaming</a>.</td></tr>
+          <tr><td><code class="sig">streamChunk(text)</code></td><td>number</td><td class="desc">Feeds one chunk; returns how many elements it completed.</td></tr>
+          <tr><td><code class="sig">streamEnd(fullText?)</code></td><td>—</td><td class="desc">Closes the session, finalizing authoritatively in <code>'replace'</code> mode.</td></tr>
+          <tr><td><code class="sig">state</code></td><td>object</td><td class="desc">The live app state — selection, camera, tool, undo stack — for advanced or test use.</td></tr>
+        </table>
+      </section>
+
+      <section id="keyboard">
+        <span class="eyebrow">09 — Reference</span>
+        <h2>Keyboard.</h2>
+        <table class="kbd-table">
+          <tr><td><kbd>V</kbd> <kbd>H</kbd> <kbd>R</kbd> <kbd>O</kbd> <kbd>D</kbd> <kbd>L</kbd> <kbd>A</kbd> <kbd>P</kbd> <kbd>T</kbd> <kbd>X</kbd> <kbd>E</kbd></td><td>select, hand, rect, ellipse, diamond, line, arrow, pencil, text, LaTeX, eraser</td></tr>
+          <tr><td>Space-drag / middle-drag</td><td>pan</td></tr>
+          <tr><td><kbd>Ctrl</kbd>+wheel</td><td>zoom (wheel alone pans)</td></tr>
+          <tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd></td><td>undo / redo</td></tr>
+          <tr><td><kbd>Ctrl</kbd>+<kbd>C</kbd>/<kbd>V</kbd>/<kbd>D</kbd></td><td>copy / paste / duplicate</td></tr>
+          <tr><td><kbd>Del</kbd>, arrows (+<kbd>Shift</kbd>)</td><td>delete, nudge 1px (10px)</td></tr>
+          <tr><td><kbd>[</kbd> / <kbd>]</kbd></td><td>send backward / bring forward</td></tr>
+          <tr><td><kbd>Ctrl</kbd>+<kbd>A</kbd> / <kbd>Esc</kbd></td><td>select all / deselect</td></tr>
+          <tr><td><kbd>Ctrl</kbd>+<kbd>1</kbd> / <kbd>Ctrl</kbd>+<kbd>0</kbd></td><td>zoom to fit / reset view</td></tr>
+          <tr><td><kbd>Shift</kbd> while drawing/resizing</td><td>square proportions / snap angles</td></tr>
+          <tr><td>Double-click text or math</td><td>edit it in place</td></tr>
+        </table>
+      </section>
+
+      <section id="examples">
+        <span class="eyebrow">10 — Examples</span>
+        <h2>Two ways to fill the canvas.</h2>
+        <p class="lead">One imports a photo or diagram and annotates it from JSON; the other draws a complex
+          figure from vector JSON alone. Both are bundled examples, generated the same way any LLM output would be.</p>
+
+        <div class="example-figure">
+          <div class="example-mat">
+            <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="canvas" width="1200" height="800" viewBox="0 0 1200 800"><g id="viewport"><rect x="0" y="0" width="1200" height="800" fill="#ffffff"/><g id="elements-layer"><g class="el" data-id="el-rsma03bakm"><text x="60" y="24" fill="#1e2530" font-size="30" font-family="Helvetica, Arial, sans-serif" font-weight="bold" font-style="normal" text-anchor="start"><tspan x="60" y="52.5">The Digestive System</tspan></text><rect x="60" y="24" width="311" height="39" fill="transparent" stroke="none"></rect></g><g class="el" data-id="el-8f0ocsbakm"><text x="60" y="60" fill="#6b7482" font-size="14" font-family="Helvetica, Arial, sans-serif" font-weight="normal" font-style="normal" text-anchor="start"><tspan x="60" y="73.3">Imported image, annotated with numbered markers + a key — the same workflow works for any diagram or photo.</tspan></text><rect x="60" y="60" width="706" height="19" fill="transparent" stroke="none"></rect></g><g class="el" data-id="el-1resepbakm"><image x="60" y="90" width="420" height="660" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MjAgNjYwIiB3aWR0aD0iNDIwIiBoZWlnaHQ9IjY2MCI+CiAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjQyMCIgaGVpZ2h0PSI2NjAiIGZpbGw9IiNmYmY3ZjAiLz4KICA8Y2lyY2xlIGN4PSIyMTAiIGN5PSI1NSIgcj0iNDgiIGZpbGw9IiNmNGRjYzQiIHN0cm9rZT0iI2M5YTY3ZSIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgPHBhdGggZD0iTSAxMDAgMTUwIEMgMTAwIDEwOCwgMTU4IDkyLCAyMTAgOTIgQyAyNjIgOTIsIDMyMCAxMDgsIDMyMCAxNTAgTCAzNDAgNTk4IEMgMzQwIDYzMCwgMjgwIDY0NiwgMjEwIDY0NiBDIDE0MCA2NDYsIDgwIDYzMCwgODAgNTk4IFoiIGZpbGw9IiNmNGRjYzQiIHN0cm9rZT0iI2M5YTY3ZSIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgPHBhdGggZD0iTSAyMTAgNjAgQyAyMTAgMTAwLCAyMDUgMTUwLCAyMDggMTk3IiBmaWxsPSJub25lIiBzdHJva2U9IiNlMjlhYTQiIHN0cm9rZS13aWR0aD0iMTQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik0gMzAwIDQ2MiBDIDMwMCA0MDAsIDMwMCAzNDAsIDMwMCAzMDAgQyAzMDAgMjg4LCAyNTAgMjc5LCAyMDAgMjgxIEMgMTYwIDI4MiwgMTMwIDI4OCwgMTMwIDMwMCBDIDEzMCAzNDAsIDEzMCA0MDAsIDEzMCA0NjIgQyAxMzAgNTAyLCAxNjAgNTIyLCAyMDAgNTE5IEMgMjA1IDUxOSwgMjA4IDUxOSwgMjEwIDUxOSBDIDIxMCA1NTAsIDIxMCA1ODIsIDIxMCA2MTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2M5NzczZiIgc3Ryb2tlLXdpZHRoPSIyMCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPHBhdGggZD0iTSAxNTggMzE2IEMgMTU4IDMzMC40LCAyNjIgMzMwLjQsIDI2MiAzNDAuMCBDIDI3Mi4wIDM0My4wLCAyNzIuMCAzNDUuNCwgMjYyIDM0OC40IEMgMjYyIDM2Mi44LCAxNTggMzYyLjgsIDE1OCAzNzIuNCBDIDE0OC4wIDM3NS40LCAxNDguMCAzNzcuOCwgMTU4IDM4MC44IEMgMTU4IDM5NS4yLCAyNjIgMzk1LjIsIDI2MiA0MDQuOCBDIDI3Mi4wIDQwNy44LCAyNzIuMCA0MTAuMiwgMjYyIDQxMy4yIEMgMjYyIDQyNy42LCAxNTggNDI3LjYsIDE1OCA0MzcuMiBDIDE0OC4wIDQ0MC4yLCAxNDguMCA0NDIuNiwgMTU4IDQ0NS42IEMgMTU4IDQ2MC4wLCAyNjIgNDYwLjAsIDI2MiA0NjkuNiBDIDI3Mi4wIDQ3Mi42LCAyNzIuMCA0NzUuMCwgMjYyIDQ3OC4wIEMgMjYyIDQ5Mi40LCAxNTggNDkyLjQsIDE1OCA1MDIuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZWFhOTdjIiBzdHJva2Utd2lkdGg9IjE3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJNIDIwOCAxOTUgQyAxNzUgMTk1LCAxNTAgMjE1LCAxNDggMjUwIEMgMTQ2IDI4MCwgMTc1IDMwMCwgMjA1IDI5MiBDIDIzMiAyODUsIDI0NSAyNjAsIDIzNSAyMzUgQyAyMjggMjE4LCAyMTggMjAyLCAyMDggMTk1IFoiIGZpbGw9IiNlMDhhNGEiIHN0cm9rZT0iI2E4NWYyYSIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgPHBhdGggZD0iTSAxOTAgMjg1IEMgMjEwIDI3NywgMjM2IDI3OSwgMjU3IDI5MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTJjNDZhIiBzdHJva2Utd2lkdGg9IjEzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8cGF0aCBkPSJNIDI1MCAxNzUgQyAyOTIgMTY0LCAzNDIgMTc1LCAzNDYgMjA2IEMgMzQ5IDIyNywgMzE2IDI0MSwgMjgwIDIzNiBDIDI1NyAyMzMsIDI0NSAyMDYsIDI1MCAxNzUgWiIgZmlsbD0iIzhiM2EzYSIgc3Ryb2tlPSIjNWUyMzIzIiBzdHJva2Utd2lkdGg9IjMiLz4KICA8ZWxsaXBzZSBjeD0iMzAwIiBjeT0iMjQwIiByeD0iOSIgcnk9IjE0IiBmaWxsPSIjNGY3ZDVhIiBzdHJva2U9IiMzNDVhM2MiIHN0cm9rZS13aWR0aD0iMiIvPgogIDxlbGxpcHNlIGN4PSIyMTAiIGN5PSI0NSIgcng9IjkiIHJ5PSI0IiBmaWxsPSIjNWUyMzIzIi8+CiAgPGVsbGlwc2UgY3g9IjIxMCIgY3k9IjYxNSIgcng9IjciIHJ5PSI1IiBmaWxsPSIjNWUyMzIzIi8+Cjwvc3ZnPg==" preserveAspectRatio="none"></image></g><g class="el" data-id="el-otea5pbakm"><ellipse cx="270" cy="220" rx="14" ry="14" stroke="#c0537a" stroke-width="3" fill="#ffffff"></ellipse><text fill="#c0537a" font-size="15" font-family="Helvetica, Arial, sans-serif" text-anchor="middle"><tspan x="270" y="224.5">1</tspan></text></g><g class="el" data-id="el-akwhwhbakm"><ellipse cx="250" cy="335" rx="14" ry="14" stroke="#c9642a" stroke-width="3" fill="#ffffff"></ellipse><text fill="#c9642a" font-size="15" font-family="Helvetica, Arial, sans-serif" text-anchor="middle"><tspan x="250" y="339.5">2</tspan></text></g><g class="el" data-id="el-rauhwqbakm"><ellipse cx="357" cy="295" rx="14" ry="14" stroke="#7a2f2f" stroke-width="3" fill="#ffffff"></ellipse><text fill="#7a2f2f" font-size="15" font-family="Helvetica, Arial, sans-serif" text-anchor="middle"><tspan x="357" y="299.5">3</tspan></text></g><g class="el" data-id="el-um9kpibakm"><ellipse cx="360" cy="330" rx="14" ry="14" stroke="#2f5039" stroke-width="3" fill="#ffffff"></ellipse><text fill="#2f5039" font-size="15" font-family="Helvetica, Arial, sans-serif" text-anchor="middle"><tspan x="360" y="334.5">4</tspan></text></g><g class="el" data-id="el-w2k9u6bakm"><ellipse cx="280" cy="375" rx="14" ry="14" stroke="#a6802a" stroke-width="3" fill="#ffffff"></ellipse><text fill="#a6802a" font-size="15" font-family="Helvetica, Arial, sans-serif" text-anchor="middle"><tspan x="280" y="379.5">5</tspan></text></g><g class="el" data-id="el-j61x8ybakm"><ellipse cx="270" cy="480" rx="14" ry="14" stroke="#c97a3f" stroke-width="3" fill="#ffffff"></ellipse><text fill="#c97a3f" font-size="15" font-family="Helvetica, Arial, sans-serif" text-anchor="middle"><tspan x="270" y="484.5">6</tspan></text></g><g class="el" data-id="el-odur8nbakm"><ellipse cx="190" cy="470" rx="14" ry="14" stroke="#9c5423" stroke-width="3" fill="#ffffff"></ellipse><text fill="#9c5423" font-size="15" font-family="Helvetica, Arial, sans-serif" text-anchor="middle"><tspan x="190" y="474.5">7</tspan></text></g><g class="el" data-id="el-s8vo4qbakm"><ellipse cx="270" cy="708" rx="14" ry="14" stroke="#5e2323" stroke-width="3" fill="#ffffff"></ellipse><text fill="#5e2323" font-size="15" font-family="Helvetica, Arial, sans-serif" text-anchor="middle"><tspan x="270" y="712.5">8</tspan></text></g><g class="el" data-id="el-wdsnxnbakm"><ellipse cx="540" cy="108" rx="14" ry="14" stroke="#c0537a" stroke-width="3" fill="#ffffff"></ellipse><text fill="#c0537a" font-size="15" font-family="Helvetica, Arial, sans-serif" text-anchor="middle"><tspan x="540" y="112.5">1</tspan></text></g><g class="el" data-id="el-77dfs2bakm"><text x="566" y="94" fill="#c0537a" font-size="18" font-family="Helvetica, Arial, sans-serif" font-weight="bold" font-style="normal" text-anchor="start"><tspan x="566" y="111.1">Mouth &amp; esophagus</tspan></text><rect x="566" y="94" width="172" height="24" fill="transparent" stroke="none"></rect></g><g class="el" data-id="el-jgd3e8bakm"><text x="566" y="118" fill="#3a3f47" font-size="13.5" font-family="Helvetica, Arial, sans-serif" font-weight="normal" font-style="normal" text-anchor="start"><tspan x="566" y="130.825">Chewing breaks food down and saliva’s amylase starts starch</tspan><tspan x="566" y="148.375">digestion; swallowing sends it down by peristalsis.</tspan></text><rect x="566" y="118" width="369" height="36" fill="transparent" stroke="none"></rect></g><g class="el" data-id="el-bkwpkwbakm"><ellipse cx="540" cy="190.5" rx="14" ry="14" stroke="#c9642a" stroke-width="3" fill="#ffffff"></ellipse><text fill="#c9642a" font-size="15" font-family="Helvetica, Arial, sans-serif" text-anchor="middle"><tspan x="540" y="195">2</tspan></text></g><g class="el" data-id="el-1bwbmvbakm"><text x="566" y="176.5" fill="#c9642a" font-size="18" font-family="Helvetica, Arial, sans-serif" font-weight="bold" font-style="normal" text-anchor="start"><tspan x="566" y="193.6">Stomach</tspan></text><rect x="566" y="176.5" width="77" height="24" fill="transparent" stroke="none"></rect></g><g class="el" data-id="el-tquf53bakm"><text x="566" y="200.5" fill="#3a3f47" font-size="13.5" font-family="Helvetica, Arial, sans-serif" font-weight="normal" font-style="normal" text-anchor="start"><tspan x="566" y="213.325">Churning plus acid and pepsin break proteins down</tspan><tspan x="566" y="230.875">into a semi-liquid mix called chyme.</tspan></text><rect x="566" y="200.5" width="307" height="36" fill="transparent" stroke="none"></rect></g><g class="el" data-id="el-ygy4dkbakm"><ellipse cx="540" cy="273" rx="14" ry="14" stroke="#7a2f2f" stroke-width="3" fill="#ffffff"></ellipse><text fill="#7a2f2f" font-size="15" font-family="Helvetica, Arial, sans-serif" text-anchor="middle"><tspan x="540" y="277.5">3</tspan></text></g><g class="el" data-id="el-qhooxnbakm"><text x="566" y="259" fill="#7a2f2f" font-size="18" font-family="Helvetica, Arial, sans-serif" font-weight="bold" font-style="normal" text-anchor="start"><tspan x="566" y="276.1">Liver</tspan></text><rect x="566" y="259" width="44" height="24" fill="transparent" stroke="none"></rect></g><g class="el" data-id="el-1albj8bakm"><text x="566" y="283" fill="#3a3f47" font-size="13.5" font-family="Helvetica, Arial, sans-serif" font-weight="normal" font-style="normal" text-anchor="start"><tspan x="566" y="295.825">Produces bile, which emulsifies fats so they can</tspan><tspan x="566" y="313.375">be digested more easily further down.</tspan></text><rect x="566" y="283" width="286" height="36" fill="transparent" stroke="none"></rect></g><g class="el" data-id="el-uazkrsbakm"><ellipse cx="540" cy="355.5" rx="14" ry="14" stroke="#2f5039" stroke-width="3" fill="#ffffff"></ellipse><text fill="#2f5039" font-size="15" font-family="Helvetica, Arial, sans-serif" text-anchor="middle"><tspan x="540" y="360">4</tspan></text></g><g class="el" data-id="el-7752e3bakm"><text x="566" y="341.5" fill="#2f5039" font-size="18" font-family="Helvetica, Arial, sans-serif" font-weight="bold" font-style="normal" text-anchor="start"><tspan x="566" y="358.6">Gallbladder</tspan></text><rect x="566" y="341.5" width="100" height="24" fill="transparent" stroke="none"></rect></g><g class="el" data-id="el-50mo6bbakm"><text x="566" y="365.5" fill="#3a3f47" font-size="13.5" font-family="Helvetica, Arial, sans-serif" font-weight="normal" font-style="normal" text-anchor="start"><tspan x="566" y="378.325">Stores and concentrates bile, releasing it into</tspan><tspan x="566" y="395.875">the small intestine when fatty food arrives.</tspan></text><rect x="566" y="365.5" width="270" height="36" fill="transparent" stroke="none"></rect></g><g class="el" data-id="el-y2ai5qbakm"><ellipse cx="540" cy="438" rx="14" ry="14" stroke="#a6802a" stroke-width="3" fill="#ffffff"></ellipse><text fill="#a6802a" font-size="15" font-family="Helvetica, Arial, sans-serif" text-anchor="middle"><tspan x="540" y="442.5">5</tspan></text></g><g class="el" data-id="el-7q9zy4bakm"><text x="566" y="424" fill="#a6802a" font-size="18" font-family="Helvetica, Arial, sans-serif" font-weight="bold" font-style="normal" text-anchor="start"><tspan x="566" y="441.1">Pancreas</tspan></text><rect x="566" y="424" width="81" height="24" fill="transparent" stroke="none"></rect></g><g class="el" data-id="el-ka9d2abakm"><text x="566" y="448" fill="#3a3f47" font-size="13.5" font-family="Helvetica, Arial, sans-serif" font-weight="normal" font-style="normal" text-anchor="start"><tspan x="566" y="460.825">Secretes digestive enzymes and bicarbonate that</tspan><tspan x="566" y="478.375">neutralizes stomach acid in the small intestine.</tspan></text><rect x="566" y="448" width="295" height="36" fill="transparent" stroke="none"></rect></g><g class="el" data-id="el-ftgwpxbakm"><ellipse cx="540" cy="520.5" rx="14" ry="14" stroke="#c97a3f" stroke-width="3" fill="#ffffff"></ellipse><text fill="#c97a3f" font-size="15" font-family="Helvetica, Arial, sans-serif" text-anchor="middle"><tspan x="540" y="525">6</tspan></text></g><g class="el" data-id="el-w6xya3bakm"><text x="566" y="506.5" fill="#c97a3f" font-size="18" font-family="Helvetica, Arial, sans-serif" font-weight="bold" font-style="normal" text-anchor="start"><tspan x="566" y="523.6">Small intestine</tspan></text><rect x="566" y="506.5" width="128" height="24" fill="transparent" stroke="none"></rect></g><g class="el" data-id="el-08hpmibakm"><text x="566" y="530.5" fill="#3a3f47" font-size="13.5" font-family="Helvetica, Arial, sans-serif" font-weight="normal" font-style="normal" text-anchor="start"><tspan x="566" y="543.325">Enzymes finish digestion; nutrients are absorbed</tspan><tspan x="566" y="560.875">through the intestinal wall into the blood.</tspan></text><rect x="566" y="530.5" width="292" height="36" fill="transparent" stroke="none"></rect></g><g class="el" data-id="el-0e8d48bakm"><ellipse cx="540" cy="603" rx="14" ry="14" stroke="#9c5423" stroke-width="3" fill="#ffffff"></ellipse><text fill="#9c5423" font-size="15" font-family="Helvetica, Arial, sans-serif" text-anchor="middle"><tspan x="540" y="607.5">7</tspan></text></g><g class="el" data-id="el-y5kebwbakm"><text x="566" y="589" fill="#9c5423" font-size="18" font-family="Helvetica, Arial, sans-serif" font-weight="bold" font-style="normal" text-anchor="start"><tspan x="566" y="606.1">Large intestine</tspan></text><rect x="566" y="589" width="129" height="24" fill="transparent" stroke="none"></rect></g><g class="el" data-id="el-iigwzzbakm"><text x="566" y="613" fill="#3a3f47" font-size="13.5" font-family="Helvetica, Arial, sans-serif" font-weight="normal" font-style="normal" text-anchor="start"><tspan x="566" y="625.825">Absorbs water and electrolytes; resident bacteria</tspan><tspan x="566" y="643.375">ferment leftover fiber; waste is compacted.</tspan></text><rect x="566" y="613" width="292" height="36" fill="transparent" stroke="none"></rect></g><g class="el" data-id="el-dsib24bakm"><ellipse cx="540" cy="685.5" rx="14" ry="14" stroke="#5e2323" stroke-width="3" fill="#ffffff"></ellipse><text fill="#5e2323" font-size="15" font-family="Helvetica, Arial, sans-serif" text-anchor="middle"><tspan x="540" y="690">8</tspan></text></g><g class="el" data-id="el-vl766fbakm"><text x="566" y="671.5" fill="#5e2323" font-size="18" font-family="Helvetica, Arial, sans-serif" font-weight="bold" font-style="normal" text-anchor="start"><tspan x="566" y="688.6">Rectum &amp; anus</tspan></text><rect x="566" y="671.5" width="132" height="24" fill="transparent" stroke="none"></rect></g><g class="el" data-id="el-zinot4bakm"><text x="566" y="695.5" fill="#3a3f47" font-size="13.5" font-family="Helvetica, Arial, sans-serif" font-weight="normal" font-style="normal" text-anchor="start"><tspan x="566" y="708.325">Stores feces until elimination (defecation).</tspan></text><rect x="566" y="695.5" width="251" height="18" fill="transparent" stroke="none"></rect></g></g></g>
+</svg>
+          </div>
+          <div class="example-caption">
+            <span><strong>Biology: digestive system</strong> — an imported image, annotated with 8 numbered markers and a key.</span>
+            <span>Load in-app: <code>examples/digestive-system.json</code></span>
+          </div>
+        </div>
+
+        <div class="example-figure">
+          <div class="example-mat">
+            <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="canvas" width="1200" height="800" viewBox="0 0 1200 800"><g id="viewport"><rect x="0" y="0" width="1200" height="800" fill="#dff1fb"/><g id="elements-layer"><g class="el" data-id="el-0zig15bc8i"><text x="430" y="30" fill="#1e5170" font-size="32" font-family="Helvetica, Arial, sans-serif" font-weight="bold" font-style="normal" text-anchor="middle"><tspan x="554" y="60.4">The Water Cycle</tspan></text><rect x="430" y="30" width="248" height="42" fill="transparent" stroke="none"></rect></g><g class="el" data-id="el-3o2xpjbc8i"><path d="M 203 110 L 227 110" stroke-linecap="round" stroke-linejoin="round" stroke="#f6c945" stroke-width="6" fill="none"></path></g><g class="el" data-id="el-gn4x13bc8i"><path d="M 185 155 L 202 172" stroke-linecap="round" stroke-linejoin="round" stroke="#f6c945" stroke-width="6" fill="none"></path></g><g class="el" data-id="el-4p9d6kbc8i"><path d="M 140 173 L 140 197" stroke-linecap="round" stroke-linejoin="round" stroke="#f6c945" stroke-width="6" fill="none"></path></g><g class="el" data-id="el-5xyp02bc8i"><path d="M 95 155 L 78 172" stroke-linecap="round" stroke-linejoin="round" stroke="#f6c945" stroke-width="6" fill="none"></path></g><g class="el" data-id="el-vl02hxbc8i"><path d="M 77 110 L 53 110" stroke-linecap="round" stroke-linejoin="round" stroke="#f6c945" stroke-width="6" fill="none"></path></g><g class="el" data-id="el-hh9pa4bc8i"><path d="M 95 65 L 78 48" stroke-linecap="round" stroke-linejoin="round" stroke="#f6c945" stroke-width="6" fill="none"></path></g><g class="el" data-id="el-22k013bc8i"><path d="M 140 47 L 140 23" stroke-linecap="round" stroke-linejoin="round" stroke="#f6c945" stroke-width="6" fill="none"></path></g><g class="el" data-id="el-4dkkcsbc8i"><path d="M 185 65 L 202 48" stroke-linecap="round" stroke-linejoin="round" stroke="#f6c945" stroke-width="6" fill="none"></path></g><g class="el" data-id="el-b8cm76bc8i"><ellipse cx="140" cy="110" rx="55" ry="55" stroke="#d69f14" stroke-width="3" fill="#f6c945"></ellipse></g><g class="el" data-id="el-sliq8bbc8i"><polygon points="0,560 160,430 260,520 380,410 520,560" stroke-linejoin="round" stroke="#5c7a52" stroke-width="2" fill="#8bab7c"></polygon></g><g class="el" data-id="el-qqipqwbc8i"><polygon points="360,560 520,470 660,560" stroke-linejoin="round" stroke="#4d6b45" stroke-width="2" fill="#6c9260"></polygon></g><g class="el" data-id="el-p97ctlbc8i"><rect x="0" y="560" width="1200" height="190" rx="0" stroke="#1e1e1e" stroke-width="2" fill="#3d7ea6"></rect></g><g class="el" data-id="el-xoff45bc8i"><path d="M 0 582 C 16.67 584.67, 66.67 598, 100 598 C 133.33 598, 166.67 582, 200 582 C 233.33 582, 266.67 598, 300 598 C 333.33 598, 366.67 582, 400 582 C 433.33 582, 466.67 598, 500 598 C 533.33 598, 566.67 582, 600 582 C 633.33 582, 666.67 598, 700 598 C 733.33 598, 766.67 582, 800 582 C 833.33 582, 866.67 598, 900 598 C 933.33 598, 966.67 582, 1000 582 C 1033.33 582, 1066.67 598, 1100 598 C 1133.33 598, 1183.33 584.67, 1200 582" stroke-linecap="round" stroke-linejoin="round" stroke="#7fc4e8" stroke-width="3" fill="none"></path></g><g class="el" data-id="el-aoav8vbc8i"><path d="M 0 622 C 16.67 624.67, 66.67 638, 100 638 C 133.33 638, 166.67 622, 200 622 C 233.33 622, 266.67 638, 300 638 C 333.33 638, 366.67 622, 400 622 C 433.33 622, 466.67 638, 500 638 C 533.33 638, 566.67 622, 600 622 C 633.33 622, 666.67 638, 700 638 C 733.33 638, 766.67 622, 800 622 C 833.33 622, 866.67 638, 900 638 C 933.33 638, 966.67 622, 1000 622 C 1033.33 622, 1066.67 638, 1100 638 C 1133.33 638, 1183.33 624.67, 1200 622" stroke-linecap="round" stroke-linejoin="round" stroke="#7fc4e8" stroke-width="3" fill="none"></path></g><g class="el" data-id="el-0qmzypbc8i"><path d="M 0 662 C 16.67 664.67, 66.67 678, 100 678 C 133.33 678, 166.67 662, 200 662 C 233.33 662, 266.67 678, 300 678 C 333.33 678, 366.67 662, 400 662 C 433.33 662, 466.67 678, 500 678 C 533.33 678, 566.67 662, 600 662 C 633.33 662, 666.67 678, 700 678 C 733.33 678, 766.67 662, 800 662 C 833.33 662, 866.67 678, 900 678 C 933.33 678, 966.67 662, 1000 662 C 1033.33 662, 1066.67 678, 1100 678 C 1133.33 678, 1183.33 664.67, 1200 662" stroke-linecap="round" stroke-linejoin="round" stroke="#7fc4e8" stroke-width="3" fill="none"></path></g><g class="el" data-id="el-8dwcj2bc8i"><rect x="980" y="430" width="14" height="60" rx="0" stroke="transparent" stroke-width="2" fill="#7a5230"></rect></g><g class="el" data-id="el-2z1jp5bc8i"><ellipse cx="987" cy="405" rx="42" ry="42" stroke="#345c33" stroke-width="2" fill="#4f7d4a"></ellipse></g><g class="el" data-id="el-14adt2bc8i"><ellipse cx="650" cy="178" rx="42" ry="42" stroke="#cfd9e0" stroke-width="2" fill="#ffffff"></ellipse></g><g class="el" data-id="el-3ug473bc8i"><ellipse cx="700" cy="155" rx="55" ry="55" stroke="#cfd9e0" stroke-width="2" fill="#ffffff"></ellipse></g><g class="el" data-id="el-it79hbbc8i"><ellipse cx="762" cy="172" rx="45" ry="45" stroke="#cfd9e0" stroke-width="2" fill="#ffffff"></ellipse></g><g class="el" data-id="el-aewjfgbc8i"><ellipse cx="706" cy="198" rx="50" ry="50" stroke="#cfd9e0" stroke-width="2" fill="#ffffff"></ellipse></g><g class="el" data-id="el-qnt8qubc8i"><ellipse cx="612" cy="196" rx="32" ry="32" stroke="#cfd9e0" stroke-width="2" fill="#ffffff"></ellipse></g><g class="el" data-id="el-ubxh9zbc8i"><path d="M 260 555 C 266.67 532.5, 280 462.5, 300 420 C 320 377.5, 366.67 320, 380 300" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="#4aa8d8" stroke-width="3" stroke-dasharray="12 9"></path><path d="M 380 300 L 377.7811992150991 310.5393037282793 L 371.1247968603963 306.1017021584775 Z" fill="#4aa8d8" stroke="none"></path></g><g class="el" data-id="el-1mwcyjbc8i"><path d="M 520 555 C 526.67 532.5, 546.67 462.5, 560 420 C 573.33 377.5, 593.33 320, 600 300" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="#4aa8d8" stroke-width="3" stroke-dasharray="12 9"></path><path d="M 600 300 L 600.6324555320338 310.7517440445725 L 593.0429891476296 308.2219219164378 Z" fill="#4aa8d8" stroke="none"></path></g><g class="el" data-id="el-b44a8lbc8i"><path d="M 987 365 C 972.5 354.17, 927.83 320, 900 300 C 872.17 280, 833.33 254.17, 820 245" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="#4f9d4a" stroke-width="3" stroke-dasharray="12 9"></path><path d="M 820 245 L 830.506534533542 247.36912053207317 L 825.9743039504453 253.96145592566813 Z" fill="#4f9d4a" stroke="none"></path></g><g class="el" data-id="el-kidr18bc8i"><path d="M 650 228 L 605 340" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="#4aa8d8" stroke-width="2.5" stroke-dasharray="10 7.5"></path><path d="M 604.5526176070075 329.04327380124704 L 605 340 L 612.9037556095352 332.3986417486912" fill="none" stroke="#4aa8d8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></g><g class="el" data-id="el-dnkjoabc8i"><path d="M 700 238 L 680 360" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="#4aa8d8" stroke-width="2.5" stroke-dasharray="10 7.5"></path><path d="M 677.1770257776899 349.4037357271455 L 680 360 L 686.0584747636398 350.85971097074383" fill="none" stroke="#4aa8d8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></g><g class="el" data-id="el-g52k30bc8i"><path d="M 742 232 L 762 350" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="#4aa8d8" stroke-width="2.5" stroke-dasharray="10 7.5"></path><path d="M 755.8921941895696 340.8926014591393 L 762 350 L 764.7656412082797 339.38862738817147" fill="none" stroke="#4aa8d8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></g><g class="el" data-id="el-hg2g80bc8i"><path d="M 460 470 C 455 478.33, 440 505.33, 430 520 C 420 534.67, 405 551.67, 400 558" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="#3d7ea6" stroke-width="6"></path><path d="M 405.1157832465084 537.5765242484355 L 400 558 L 418.678557434926 548.2839775550809" fill="none" stroke="#3d7ea6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path></g><g class="el" data-id="el-ffbupxbc8i"><text x="300" y="470" fill="#1e5170" font-size="17" font-family="Helvetica, Arial, sans-serif" font-weight="bold" font-style="normal" text-anchor="start"><tspan x="300" y="486.15">① Evaporation</tspan></text><rect x="300" y="470" width="120" height="23" fill="transparent" stroke="none"></rect></g><g class="el" data-id="el-8danuabc8i"><text x="630" y="108" fill="#1e5170" font-size="17" font-family="Helvetica, Arial, sans-serif" font-weight="bold" font-style="normal" text-anchor="start"><tspan x="630" y="124.15">② Condensation</tspan></text><rect x="630" y="108" width="136" height="23" fill="transparent" stroke="none"></rect></g><g class="el" data-id="el-em7rc1bc8i"><text x="770" y="290" fill="#1e5170" font-size="17" font-family="Helvetica, Arial, sans-serif" font-weight="bold" font-style="normal" text-anchor="start"><tspan x="770" y="306.15">③ Precipitation</tspan></text><rect x="770" y="290" width="125" height="23" fill="transparent" stroke="none"></rect></g><g class="el" data-id="el-15hqckbc8i"><text x="415" y="505" fill="#1e5170" font-size="17" font-family="Helvetica, Arial, sans-serif" font-weight="bold" font-style="normal" text-anchor="start"><tspan x="415" y="521.15">④ Collection</tspan></text><rect x="415" y="505" width="104" height="23" fill="transparent" stroke="none"></rect></g><g class="el" data-id="el-djj4eybc8i"><text x="818" y="255" fill="#2e5c2b" font-size="17" font-family="Helvetica, Arial, sans-serif" font-weight="bold" font-style="normal" text-anchor="start"><tspan x="818" y="271.15">⑤ Transpiration</tspan></text><rect x="818" y="255" width="130" height="23" fill="transparent" stroke="none"></rect></g><g class="el" data-id="el-uohosubc8i"><rect x="780" y="578" width="400" height="172" rx="10" stroke="#c7d4dc" stroke-width="1.5" fill="rgba(255,255,255,0.9)"></rect></g><g class="el" data-id="el-363zsjbc8i"><text x="796" y="594" fill="#1e2530" font-size="14" font-family="Helvetica, Arial, sans-serif" font-weight="normal" font-style="normal" text-anchor="start"><tspan x="796" y="607.3">① Evaporation — the sun warms water; it rises as vapor.</tspan><tspan x="796" y="625.5">② Condensation — vapor cools into cloud droplets.</tspan><tspan x="796" y="643.7">③ Precipitation — rain or snow falls back to the ground.</tspan><tspan x="796" y="661.9">④ Collection — runoff gathers in rivers, lakes, oceans.</tspan><tspan x="796" y="680.1">⑤ Transpiration — plants release water vapor too.</tspan></text><rect x="796" y="594" width="353" height="91" fill="transparent" stroke="none"></rect></g></g></g>
+</svg>
+          </div>
+          <div class="example-caption">
+            <span><strong>Science: the water cycle</strong> — a complex diagram drawn entirely from vector JSON, no image.</span>
+            <span>Load in-app: <code>examples/water-cycle.json</code></span>
+          </div>
+        </div>
+
+        <p style="margin-top: 4px;">Four more ship in the app's <em>Load an example…</em> menu:</p>
+        <div class="mini-examples">
+          <span class="chip">Physics: inclined plane</span>
+          <span class="chip">Flowchart</span>
+          <span class="chip">Calculus: area under a curve</span>
+          <span class="chip">Neural network</span>
+        </div>
+      </section>
+
+      <section id="project-layout">
+        <span class="eyebrow">11 — Reference</span>
+        <h2>Project layout.</h2>
+        <div class="code-block">
+          <pre>index.html          app shell (toolbar, canvas, side panels)
+css/style.css       styling
+js/util.js          geometry, SVG path transforms, misc helpers
+js/schema.js        JSON schema, defaults, normalizer, stream parser, LLM prompt
+js/render.js        element -&gt; SVG renderer (MathJax SVG for LaTeX)
+js/app.js           state, tools, interactions, panels, streaming, import/export
+js/examples.js      built-in example documents
+embed/sketchmind-embed.src.js  the embeddable widget's own code
+embed/sketchmind-embed.js      generated bundle (util+schema+render+widget) — npm run build:embed
+examples/*.json     the same examples as plain files
+docs/*.svg          SVG exports of the examples (made with the app itself)
+tools/              vendor-mathjax.mjs, build-embed.mjs
+bin/cli.js          `npx sketchmind` static server + browser launcher
+package.json        npm packaging (bin, files, metadata)
+SCHEMA.md           full JSON format specification
+README.md           this guide, in the repo</pre>
+        </div>
+        <p>No framework, no bundler, no dependency beyond MathJax and, for the CLI, Node's own built-ins —
+          nothing else to install.</p>
+      </section>
+
+      <section id="license">
+        <span class="eyebrow">12 — License</span>
+        <h2>MIT.</h2>
+        <p>Free to use, modify, and redistribute, including commercially — see <code>LICENSE</code> in the repo.</p>
+      </section>
+
+    </main>
+  </div>
+
+  <footer>
+    <span>Sketchmind — the JSON-native drawing canvas.</span>
+    <span>Docs generated from the shipped SCHEMA.md and README.md.</span>
+  </footer>
+</div>
+
+<script>
+(function () {
+  // ---- copy buttons ----
+  document.querySelectorAll('.copy-btn[data-copy]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var text = btn.getAttribute('data-copy');
+      var done = function () {
+        var original = btn.textContent;
+        btn.textContent = 'Copied';
+        setTimeout(function () { btn.textContent = original; }, 1400);
+      };
+      try {
+        navigator.clipboard.writeText(text).then(done, function () {});
+      } catch (e) { /* clipboard unavailable */ }
+    });
+  });
+
+  // ---- scrollspy for the toc ----
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main section[id]'));
+  var links = Array.prototype.slice.call(document.querySelectorAll('#toc a'));
+  var linkFor = {};
+  links.forEach(function (a) { linkFor[a.getAttribute('href').slice(1)] = a; });
+
+  var activeId = null;
+  function setActive(id) {
+    if (id === activeId) return;
+    activeId = id;
+    links.forEach(function (a) { a.classList.remove('active'); });
+    if (linkFor[id]) linkFor[id].classList.add('active');
+  }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) setActive(entry.target.id);
+      });
+    }, { rootMargin: '-15% 0px -70% 0px', threshold: 0 });
+    sections.forEach(function (s) { io.observe(s); });
+  }
+
+  // ---- streaming demo ----
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var jsonEl = document.getElementById('stream-json-el');
+  var shapes = Array.prototype.slice.call(document.querySelectorAll('.stream-shape'));
+
+  var chunks = [
+    { text: '{"elements":[\n  ', step: 0 },
+    { text: '{"type":"rect","x":24,"y":70,\n   "width":70,"height":50},\n  ', step: 1 },
+    { text: '{"type":"ellipse","cx":168,"cy":60,\n   "r":34},\n  ', step: 2 },
+    { text: '{"type":"arrow","points":\n   [[96,88],[132,68]]},\n  ', step: 3 },
+    { text: '{"type":"text","x":30,"y":140,\n   "text":"it\'s alive"}\n', step: 4 },
+    { text: ']}', step: 5 }
+  ];
+  var full = chunks.map(function (c) { return c.text; }).join('');
+
+  function highlight(raw) {
+    var esc = raw.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    esc = esc.replace(/"(.*?)":/g, '<span class="tok-key">"$1"</span><span class="tok-punc">:</span>');
+    esc = esc.replace(/: ?"([^"]*)"/g, function (m, p1) { return ': <span class="tok-str">"' + p1 + '"</span>'; });
+    esc = esc.replace(/:\s*(-?\d+(\.\d+)?)/g, ': <span class="tok-num">$1</span>');
+    return esc;
+  }
+
+  function showShapesUpTo(step) {
+    shapes.forEach(function (s) {
+      var st = parseInt(s.getAttribute('data-step'), 10);
+      s.classList.toggle('on', st <= step);
+    });
+  }
+
+  if (!jsonEl) { /* noop */ }
+  else if (reduceMotion) {
+    jsonEl.innerHTML = highlight(full);
+    showShapesUpTo(5);
+  } else {
+    (function loop() {
+      var buf = '';
+      var ci = 0, pos = 0;
+      showShapesUpTo(0);
+      function tick() {
+        if (ci >= chunks.length) {
+          setTimeout(function () {
+            showShapesUpTo(0);
+            setTimeout(loop, 200);
+          }, 1500);
+          return;
+        }
+        var chunk = chunks[ci];
+        if (pos < chunk.text.length) {
+          buf += chunk.text[pos];
+          pos += 1;
+          jsonEl.innerHTML = highlight(buf) + '<span class="cursor"></span>';
+          setTimeout(tick, 14 + Math.random() * 22);
+        } else {
+          showShapesUpTo(chunk.step);
+          ci += 1; pos = 0;
+          setTimeout(tick, 90);
+        }
+      }
+      tick();
+    })();
+  }
+})();
+</script>
+
+</body>
+</html>
